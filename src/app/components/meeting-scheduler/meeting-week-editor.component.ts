@@ -84,9 +84,9 @@ export class MeetingWeekEditorComponent {
   protected readonly partTypeOptions = Object.keys(PART_TYPE_LABELS) as MeetingPartType[];
 
   protected readonly sections: { key: MeetingSection; label: string; icon: string }[] = [
-    { key: 'treasures', label: "Treasures From God's Word", icon: 'bi-gem' },
-    { key: 'ministry', label: 'Apply Yourself to the Field Ministry', icon: 'bi-briefcase' },
-    { key: 'living', label: 'Living as Christians', icon: 'bi-heart' },
+    { key: 'treasures', label: "Treasures From God's Word", icon: 'diamond' },
+    { key: 'ministry', label: 'Apply Yourself to the Field Ministry', icon: 'work' },
+    { key: 'living', label: 'Living as Christians', icon: 'favorite' },
   ];
 
   protected get hasMeeting(): boolean {

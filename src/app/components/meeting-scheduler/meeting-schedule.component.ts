@@ -396,12 +396,9 @@ export class MeetingScheduleComponent implements OnInit, OnDestroy {
 
   /** Left accent color of a week card, keyed to its assignment status. */
   protected weekAccent(week: MeetingWeek | undefined): string {
-    if (!week) return 'bg-slate-200 dark:bg-slate-600';
-    if (week.week_type === 'no_meeting')
-      return 'bg-gradient-to-b from-slate-300 to-slate-400 dark:from-slate-500 dark:to-slate-600';
-    return this.unassignedCount(week) > 0
-      ? 'bg-gradient-to-b from-amber-300 to-amber-500'
-      : 'bg-gradient-to-b from-emerald-300 to-emerald-500';
+    if (!week) return 'bg-outline-variant';
+    if (week.week_type === 'no_meeting') return 'bg-outline';
+    return this.unassignedCount(week) > 0 ? 'bg-amber-500' : 'bg-emerald-500';
   }
 
   // ---------- Week cards ----------

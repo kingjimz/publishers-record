@@ -16,11 +16,11 @@ export class ToastContainerComponent {
   protected variantClass(v: ToastVariant): string {
     switch (v) {
       case 'success':
-        return 'border-emerald-200 bg-emerald-50 text-emerald-900';
+        return 'border-l-4 border-emerald-400';
       case 'error':
-        return 'border-red-200 bg-red-50 text-red-900';
+        return 'border-l-4 border-red-400';
       default:
-        return 'border-primary-200 bg-primary-50 text-primary-900';
+        return 'border-l-4 border-primary-300';
     }
   }
 }

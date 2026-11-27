@@ -3,34 +3,28 @@
   @if (workbookAvailable) {
     <!-- Workbook (WYSIWYG sheet) vs classic form view -->
     <div class="flex items-center justify-between gap-3">
-      <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
+      <div class="inline-flex rounded-full border border-outline overflow-hidden">
         <button type="button"
           (click)="setViewMode('workbook')"
-          class="rounded-md px-3 py-1 text-xs font-semibold transition-colors"
-          [class.bg-white]="viewMode === 'workbook'"
-          [class.dark:bg-slate-600]="viewMode === 'workbook'"
-          [class.shadow-sm]="viewMode === 'workbook'"
-          [class.text-slate-800]="viewMode === 'workbook'"
-          [class.dark:text-slate-100]="viewMode === 'workbook'"
-          [class.text-slate-500]="viewMode !== 'workbook'"
-          [class.dark:text-slate-400]="viewMode !== 'workbook'">
-          <i class="bi bi-file-earmark-richtext"></i> Workbook
+          class="inline-flex h-10 items-center gap-1.5 px-4 text-label-lg transition-colors duration-200 ease-m3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary"
+          [class.bg-secondary-container]="viewMode === 'workbook'"
+          [class.text-on-secondary-container]="viewMode === 'workbook'"
+          [class.text-on-surface]="viewMode !== 'workbook'"
+          [class.hover:bg-surface-container-highest]="viewMode !== 'workbook'">
+          <span class="mi text-lg" aria-hidden="true">article</span> Workbook
         </button>
         <button type="button"
           (click)="setViewMode('form')"
-          class="rounded-md px-3 py-1 text-xs font-semibold transition-colors"
-          [class.bg-white]="viewMode === 'form'"
-          [class.dark:bg-slate-600]="viewMode === 'form'"
-          [class.shadow-sm]="viewMode === 'form'"
-          [class.text-slate-800]="viewMode === 'form'"
-          [class.dark:text-slate-100]="viewMode === 'form'"
-          [class.text-slate-500]="viewMode !== 'form'"
-          [class.dark:text-slate-400]="viewMode !== 'form'">
-          <i class="bi bi-input-cursor-text"></i> Form
+          class="inline-flex h-10 items-center gap-1.5 border-l border-outline px-4 text-label-lg transition-colors duration-200 ease-m3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary"
+          [class.bg-secondary-container]="viewMode === 'form'"
+          [class.text-on-secondary-container]="viewMode === 'form'"
+          [class.text-on-surface]="viewMode !== 'form'"
+          [class.hover:bg-surface-container-highest]="viewMode !== 'form'">
+          <span class="mi text-lg" aria-hidden="true">list_alt</span> Form
         </button>
       </div>
       @if (showWorkbook) {
-        <p class="text-xs text-slate-400 dark:text-slate-500 hidden sm:block">
+        <p class="text-body-sm text-on-surface-variant hidden sm:block">
           Click any cell to edit. Use Form view to add, remove, or reorder parts.
         </p>
       }
@@ -56,20 +50,20 @@
           </select>
         </label>
         @if (pendingWeekType) {
-          <div class="mt-1 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-900/20 px-3 py-2.5">
+          <div class="mt-1 rounded-m3-md bg-amber-100 dark:bg-amber-900/40 px-3 py-2.5">
             <div class="flex items-start gap-2">
-              <i class="bi bi-exclamation-triangle-fill text-amber-500 mt-0.5 text-sm"></i>
-              <p class="text-xs text-amber-800 dark:text-amber-300">
+              <span class="mi mi-fill text-base text-amber-700 dark:text-amber-300" aria-hidden="true">warning</span>
+              <p class="text-body-sm text-amber-800 dark:text-amber-200">
                 Changing the week type rebuilds the program and clears part assignments.
               </p>
             </div>
             <div class="mt-2 flex items-center justify-end gap-1.5">
               <button type="button" (click)="cancelWeekTypeChange()"
-                class="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 transition-colors">
+                class="btn btn-text min-h-[2rem] text-amber-900 hover:bg-amber-900/10 dark:text-amber-100 dark:hover:bg-amber-100/10">
                 Keep current
               </button>
               <button type="button" (click)="confirmWeekTypeChange()"
-                class="rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-600 transition-colors">
+                class="btn min-h-[2rem] px-4 bg-amber-600 text-white hover:brightness-110">
                 Change week type
               </button>
             </div>
@@ -109,20 +103,20 @@
         </select>
       </label>
       @if (pendingWeekType) {
-        <div class="mt-1 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-900/20 px-3 py-2.5">
+        <div class="mt-1 rounded-m3-md bg-amber-100 dark:bg-amber-900/40 px-3 py-2.5">
           <div class="flex items-start gap-2">
-            <i class="bi bi-exclamation-triangle-fill text-amber-500 mt-0.5 text-sm"></i>
-            <p class="text-xs text-amber-800 dark:text-amber-300">
+            <span class="mi mi-fill text-base text-amber-700 dark:text-amber-300" aria-hidden="true">warning</span>
+            <p class="text-body-sm text-amber-800 dark:text-amber-200">
               Changing the week type rebuilds the program and clears part assignments.
             </p>
           </div>
           <div class="mt-2 flex items-center justify-end gap-1.5">
             <button type="button" (click)="cancelWeekTypeChange()"
-              class="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700/70 transition-colors">
+              class="btn btn-text min-h-[2rem] text-amber-900 hover:bg-amber-900/10 dark:text-amber-100 dark:hover:bg-amber-100/10">
               Keep current
             </button>
             <button type="button" (click)="confirmWeekTypeChange()"
-              class="rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-600 transition-colors">
+              class="btn min-h-[2rem] px-4 bg-amber-600 text-white hover:brightness-110">
               Change week type
             </button>
           </div>
@@ -161,10 +155,10 @@
 
     @if (mode === 'midweek') {
     <!-- ============ MIDWEEK MEETING ============ -->
-    <div class="rounded-xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
-      <div class="px-4 py-3 bg-primary-50/70 dark:bg-primary-900/20 border-b border-primary-100 dark:border-primary-900/40 flex items-center gap-2">
-        <i class="bi bi-book text-primary-600 dark:text-primary-400"></i>
-        <h4 class="text-[13px] font-semibold text-primary-800 dark:text-primary-300">Midweek Meeting (Christian Life and Ministry)</h4>
+    <div class="m3-card overflow-hidden">
+      <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant flex items-center gap-2">
+        <span class="mi text-m3-primary" aria-hidden="true">menu_book</span>
+        <h4 class="text-title-sm text-on-surface">Midweek Meeting (Christian Life and Ministry)</h4>
       </div>
       <div class="p-4 space-y-4">
 
@@ -220,44 +214,44 @@
 
         @if (!isMemorial) {
           @for (section of sections; track section.key) {
-            <div class="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
-              <div class="px-3 py-2.5 bg-slate-50 dark:bg-slate-700/40 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                <span class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  <i class="bi {{ section.icon }}"></i>
+            <div class="rounded-m3-md border border-outline-variant overflow-hidden">
+              <div class="px-3 py-2.5 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+                <span class="flex items-center gap-2 text-title-sm text-on-surface">
+                  <span class="mi text-on-surface-variant" aria-hidden="true">{{ section.icon }}</span>
                   {{ section.label }}
                 </span>
                 <button type="button" (click)="addPart(section.key)"
                   class="ms-chip ms-chip-primary !py-1">
-                  <i class="bi bi-plus-lg"></i> Add part
+                  <span class="mi text-base" aria-hidden="true">add</span> Add part
                 </button>
               </div>
-              <div class="divide-y divide-slate-100 dark:divide-slate-700">
+              <div class="divide-y divide-outline-variant">
                 @if (partsFor(section.key).length === 0) {
-                  <div class="m-3 rounded-lg border border-dashed border-slate-300 dark:border-slate-600 px-3 py-3 text-center text-sm text-slate-400 dark:text-slate-500">
+                  <div class="m-3 rounded-m3-md border border-dashed border-outline px-3 py-3 text-center text-body-md text-on-surface-variant">
                     No parts in this section.
                   </div>
                 }
                 @for (part of partsFor(section.key); track trackPart($index); let first = $first; let last = $last) {
                   <div class="p-3 grid grid-cols-2 lg:grid-cols-12 gap-2 items-start">
                     <label class="flex flex-col gap-1 col-span-2" [class.lg:col-span-4]="section.key !== 'ministry'" [class.lg:col-span-3]="section.key === 'ministry'">
-                      <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Part Title</span>
+                      <span class="ms-field-label">Part Title</span>
                       <input type="text" [(ngModel)]="part.title" [name]="'partTitle' + section.key + $index" placeholder="Part title"
                         class="ms-field" />
                     </label>
                     @if (section.key === 'ministry') {
                       <label class="flex flex-col gap-1 col-span-2 lg:col-span-1">
-                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Setting</span>
+                        <span class="ms-field-label">Setting</span>
                         <input type="text" [(ngModel)]="part.setting" [name]="'partSetting' + section.key + $index" placeholder="e.g. HOUSE TO HOUSE"
                           class="ms-field" />
                       </label>
                     }
                     <label class="flex flex-col gap-1 col-span-1 lg:col-span-1">
-                      <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Min</span>
+                      <span class="ms-field-label">Min</span>
                       <input type="number" min="1" [(ngModel)]="part.duration_minutes" [name]="'partMinutes' + section.key + $index" placeholder="-"
                         class="ms-field px-2" />
                     </label>
                     <label class="flex flex-col gap-1 col-span-1 lg:col-span-2">
-                      <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Type</span>
+                      <span class="ms-field-label">Type</span>
                       <select [(ngModel)]="part.part_type" (ngModelChange)="onPartTypeChange(part)" [name]="'partType' + section.key + $index"
                         class="ms-field px-2">
                         @for (type of partTypeOptions; track type) {
@@ -266,7 +260,7 @@
                       </select>
                     </label>
                     <div class="flex flex-col gap-1 col-span-2 lg:col-span-2">
-                      <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Assigned To</span>
+                      <span class="ms-field-label">Assigned To</span>
                       <app-assignee-picker [publishers]="publishers" [history]="history"
                         [historyDetail]="historyDetail" [historyKey]="part.part_type" [weekOf]="week.week_of"
                         [eligibility]="partEligibility(part)"
@@ -275,7 +269,7 @@
                     </div>
                     <div class="flex flex-col gap-1 col-span-2 lg:col-span-2">
                       @if (allowsAssistant(part)) {
-                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Assistant</span>
+                        <span class="ms-field-label">Assistant</span>
                         <app-assignee-picker [publishers]="publishers" [history]="history"
                           [historyDetail]="historyDetail" [historyKey]="'assistant'" [weekOf]="week.week_of"
                           eligibility="any" [pairWith]="part.assignee_name" placeholder="Select assistant"
@@ -283,18 +277,18 @@
                           [value]="part.assistant_name" (valueChange)="part.assistant_name = $event" />
                       }
                     </div>
-                    <div class="col-span-2 flex items-center justify-end gap-1 border-t border-slate-100 dark:border-slate-700/60 pt-2 lg:col-span-1 lg:border-0 lg:pt-5 lg:justify-start">
+                    <div class="col-span-2 flex items-center justify-end gap-1 border-t border-outline-variant pt-2 lg:col-span-1 lg:border-0 lg:pt-5 lg:justify-start">
                       <button type="button" (click)="movePart(part, -1)" [disabled]="first"
-                        class="ms-btn ms-btn-ghost h-8 w-8 disabled:opacity-30" title="Move up" aria-label="Move part up">
-                        <i class="bi bi-arrow-up"></i>
+                        class="icon-btn h-8 w-8" title="Move up" aria-label="Move part up">
+                        <span class="mi" aria-hidden="true">arrow_upward</span>
                       </button>
                       <button type="button" (click)="movePart(part, 1)" [disabled]="last"
-                        class="ms-btn ms-btn-ghost h-8 w-8 disabled:opacity-30" title="Move down" aria-label="Move part down">
-                        <i class="bi bi-arrow-down"></i>
+                        class="icon-btn h-8 w-8" title="Move down" aria-label="Move part down">
+                        <span class="mi" aria-hidden="true">arrow_downward</span>
                       </button>
                       <button type="button" (click)="removePart(part)"
-                        class="ms-btn ms-btn-ghost h-8 w-8 !text-red-400 hover:!text-red-600 dark:hover:!text-red-400 hover:!bg-red-50 dark:hover:!bg-red-900/30" title="Remove part" aria-label="Remove part">
-                        <i class="bi bi-trash"></i>
+                        class="icon-btn h-8 w-8 text-m3-error hover:bg-m3-error/10" title="Remove part" aria-label="Remove part">
+                        <span class="mi" aria-hidden="true">delete</span>
                       </button>
                     </div>
                   </div>
@@ -303,7 +297,7 @@
             </div>
           }
         } @else {
-          <p class="text-sm text-slate-500 dark:text-slate-400">
+          <p class="text-body-md text-on-surface-variant">
             Memorial week: no regular midweek program. Use the fields above for the Memorial talk arrangements and notes.
           </p>
         }
@@ -313,10 +307,10 @@
 
     @if (mode === 'weekend') {
     <!-- ============ WEEKEND MEETING ============ -->
-    <div class="rounded-xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
-      <div class="px-4 py-3 bg-emerald-50/70 dark:bg-emerald-900/20 border-b border-emerald-100 dark:border-emerald-900/40 flex items-center gap-2">
-        <i class="bi bi-mic text-emerald-600 dark:text-emerald-400"></i>
-        <h4 class="text-[13px] font-semibold text-emerald-800 dark:text-emerald-300">Weekend Meeting</h4>
+    <div class="m3-card overflow-hidden">
+      <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant flex items-center gap-2">
+        <span class="mi text-m3-primary" aria-hidden="true">mic</span>
+        <h4 class="text-title-sm text-on-surface">Weekend Meeting</h4>
       </div>
       <div class="p-4 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -413,9 +407,9 @@
     }
 
   } @else {
-    <div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-600 p-4 space-y-3">
-      <div class="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
-        <i class="bi bi-calendar-x text-lg text-slate-400 dark:text-slate-500"></i>
+    <div class="rounded-m3-md border border-dashed border-outline p-4 space-y-3">
+      <div class="flex items-center gap-3 text-body-md text-on-surface-variant">
+        <span class="mi text-2xl text-on-surface-variant" aria-hidden="true">event_busy</span>
         <span>No meeting this week (assembly or convention). The reason below and the notes above will appear on the printed schedule.</span>
       </div>
       <label class="flex flex-col gap-1">
@@ -444,8 +438,8 @@
   }
 
   <!-- Actions -->
-  <div class="sticky bottom-0 z-10 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 px-4 sm:px-5 py-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur border-t border-slate-200 dark:border-slate-700 rounded-b-2xl flex items-center justify-end gap-2">
-    <button type="button" class="ms-btn ms-btn-secondary"
+  <div class="sticky bottom-0 z-10 -mx-4 flex items-center justify-end gap-2 border-t border-outline-variant bg-surface-container-lowest px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-5 sm:px-5">
+    <button type="button" class="ms-btn btn-text min-h-[2.5rem] px-4"
       [disabled]="saving" (click)="cancelEdit.emit()">
       Cancel
     </button>
@@ -455,7 +449,7 @@
         <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
         Saving...
       } @else {
-        <i class="bi bi-check-lg"></i>
+        <span class="mi text-lg" aria-hidden="true">check</span>
         Save Week
       }
     </button>

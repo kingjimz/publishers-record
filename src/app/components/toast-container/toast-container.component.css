@@ -1,15 +1,15 @@
 @keyframes toast-slide-in {
   from {
-    transform: translateX(calc(100% + 2rem));
+    transform: translateY(1.5rem);
     opacity: 0;
   }
 
   to {
-    transform: translateX(0);
+    transform: translateY(0);
     opacity: 1;
   }
 }
 
 .toast-slide-in {
-  animation: toast-slide-in 0.38s ease-out forwards;
+  animation: toast-slide-in 0.25s cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
 }

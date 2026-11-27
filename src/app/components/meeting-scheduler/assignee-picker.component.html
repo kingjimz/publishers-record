@@ -9,7 +9,7 @@
           &nbsp;
         }
         @if (currentWarning) {
-          <i class="bi bi-exclamation-triangle-fill text-amber-500 text-xs ml-1" [title]="currentWarning"></i>
+          <span class="mi mi-fill text-amber-500 text-xs ml-1" aria-hidden="true" [title]="currentWarning">warning</span>
         }
       </span>
     } @else {
@@ -24,7 +24,7 @@
           {{ displayValue || placeholder }}
         </span>
         @if (currentWarning) {
-          <i class="bi bi-exclamation-triangle-fill text-amber-500 text-xs ml-1" [title]="currentWarning"></i>
+          <span class="mi mi-fill text-amber-500 text-xs ml-1" aria-hidden="true" [title]="currentWarning">warning</span>
         }
       </button>
     }
@@ -34,135 +34,155 @@
       type="button"
       (click)="openPanel()"
       class="ms-field flex items-center justify-between gap-2 text-left">
-      <span class="truncate" [class.text-slate-900]="!!value" [class.dark:text-slate-100]="!!value"
-        [class.text-slate-400]="!value" [class.dark:text-slate-500]="!value">
+      <span class="truncate" [class.text-on-surface]="!!value"
+        [class.text-on-surface-variant]="!value">
         {{ displayValue || placeholder }}
       </span>
       <span class="flex items-center gap-1.5 shrink-0">
         @if (currentWarning) {
-          <i class="bi bi-exclamation-triangle-fill text-amber-500" [title]="currentWarning"></i>
+          <span class="mi mi-fill text-lg text-amber-500" aria-hidden="true" [title]="currentWarning">warning</span>
         }
-        <i class="bi bi-chevron-down text-slate-400 text-xs transition-transform duration-150" [class.rotate-180]="open"></i>
+        <span class="mi text-on-surface-variant transition-transform duration-150" aria-hidden="true" [class.rotate-180]="open">expand_more</span>
       </span>
     </button>
 
     @if (currentWarning) {
-      <p class="mt-1 text-xs text-amber-600 dark:text-amber-400">{{ currentWarning }}</p>
+      <p class="mt-1 text-body-sm text-amber-700 dark:text-amber-300">{{ currentWarning }}</p>
     }
   }
 
   @if (open) {
-    <!-- Below the sticky header (z-50) so scrolling never hides the header behind the dropdown. -->
-    <div class="fixed inset-0 z-30" (click)="closePanel()" aria-hidden="true"></div>
-    <div
-      class="fixed z-40 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-soft-lg ring-1 ring-slate-900/5 dark:ring-white/10 overflow-hidden"
-      [style.left.px]="panelLeft"
-      [style.top.px]="panelTop"
-      [style.width.px]="panelWidth">
-      <div class="p-2 border-b border-slate-100 dark:border-slate-700">
-        <input
-          type="text"
-          [(ngModel)]="query"
-          name="assigneeQuery"
-          placeholder="Search publishers..."
-          autocomplete="off"
-          class="ms-field" />
-      </div>
-      <div class="overflow-y-auto py-1" [style.max-height.px]="listMaxHeight">
-        @if (value) {
-          <button type="button" (click)="clear()"
-            class="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-            <i class="bi bi-x-circle"></i>
-            Clear selection
-          </button>
-        }
-        @if (freeTextCandidate) {
-          <button type="button" (click)="select(freeTextCandidate!)"
-            class="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-primary-600 dark:text-primary-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-            <i class="bi bi-plus-circle"></i>
-            Use "{{ freeTextCandidate }}"
-          </button>
-        }
-        @for (option of options; track option.name) {
-          <div class="flex items-stretch mx-1 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
-            [class.opacity-70]="!option.eligible">
-            <button type="button" (click)="select(option.name)"
-              class="flex-1 flex items-center justify-between gap-2 px-2 py-2 text-sm min-w-0">
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="truncate text-slate-800 dark:text-slate-200">{{ option.label }}</span>
-                @if (option.badge) {
-                  <span class="inline-flex items-center rounded-full bg-primary-50 dark:bg-primary-900/30 px-1.5 py-0.5 text-[10px] font-semibold text-primary-700 dark:text-primary-400 ring-1 ring-inset ring-primary-600/10 dark:ring-primary-400/20 shrink-0">
-                    {{ option.badge }}
-                  </span>
-                }
-                @if (option.warnings.length > 0) {
-                  <i class="bi bi-exclamation-triangle-fill text-amber-500 text-xs shrink-0"
-                    [title]="option.warnings.join(' ')"></i>
-                }
-              </span>
-              @if (option.lastAssigned) {
-                <span class="text-[11px] text-slate-400 dark:text-slate-500 shrink-0">{{ option.lastAssigned }}</span>
-              }
+    <!-- Publisher chooser: centered dialog on desktop, bottom sheet on phones.
+         Typography is reset here because the picker also lives inside the paper-styled workbook sheet. -->
+    <div animate.leave="m3-leave"
+      class="m3-scrim z-[115] items-end px-0 font-sans text-left text-body-md font-normal normal-case not-italic leading-normal tracking-normal text-on-surface whitespace-normal sm:items-center sm:px-4"
+      (click)="closePanel()">
+      <div class="m3-dialog m3-sheet flex max-h-[85dvh] flex-col overflow-hidden p-0 sm:max-w-2xl"
+        role="dialog" aria-modal="true"
+        (click)="$event.stopPropagation()">
+        <div class="shrink-0 border-b border-outline-variant px-4 pb-3 pt-5 sm:px-6 sm:pt-4">
+          <div class="mb-3 flex items-center justify-between gap-3">
+            <h3 class="flex min-w-0 items-center gap-2 text-title-lg text-on-surface">
+              <span class="mi text-2xl text-m3-primary" aria-hidden="true">person_search</span>
+              <span class="truncate">{{ slotLabel || placeholder }}</span>
+            </h3>
+            <button type="button" (click)="closePanel()" class="icon-btn shrink-0" aria-label="Close">
+              <span class="mi" aria-hidden="true">close</span>
             </button>
-            @if (option.totalHistoryCount > 0) {
-              <button type="button" (click)="openHistory(option, $event)"
-                class="px-2.5 flex items-center gap-1 text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 border-l border-slate-100 dark:border-slate-700 shrink-0 transition-colors"
-                title="Show assignment history">
-                @if (option.historyCount > 0) {
-                  <span class="text-[11px] font-semibold tabular-nums">{{ option.historyCount }}x</span>
-                }
-                <i class="bi bi-clock-history text-xs"></i>
-              </button>
-            }
           </div>
-        }
-        @if (options.length === 0 && !freeTextCandidate) {
-          <p class="px-3 py-3 text-sm text-slate-400 dark:text-slate-500 text-center">No publishers found.</p>
-        }
+          <div class="relative">
+            <span class="mi pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" aria-hidden="true">search</span>
+            <input
+              type="text"
+              [(ngModel)]="query"
+              name="assigneeQuery"
+              placeholder="Search publishers..."
+              autocomplete="off"
+              class="ms-field h-12 rounded-full border-transparent bg-surface-container-highest pl-12 hover:border-transparent" />
+          </div>
+        </div>
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2">
+          @if (value) {
+            <button type="button" (click)="clear()"
+              class="m3-menu-item px-4 text-on-surface-variant sm:px-6">
+              <span class="mi" aria-hidden="true">cancel</span>
+              Clear selection
+            </button>
+          }
+          @if (freeTextCandidate) {
+            <button type="button" (click)="select(freeTextCandidate!)"
+              class="m3-menu-item px-4 text-m3-primary sm:px-6">
+              <span class="mi" aria-hidden="true">add_circle</span>
+              Use "{{ freeTextCandidate }}"
+            </button>
+          }
+          @for (option of options; track option.name) {
+            <div class="flex items-center gap-2 pr-3 transition-colors duration-150 hover:bg-on-surface/10 sm:pr-5"
+              [class.opacity-70]="!option.eligible">
+              <button type="button" (click)="select(option.name)"
+                class="flex min-h-[3.25rem] min-w-0 flex-1 items-center justify-between gap-3 py-2 pl-4 text-left text-body-lg outline-none focus-visible:bg-on-surface/10 sm:pl-6">
+                <span class="min-w-0">
+                  <span class="flex min-w-0 items-center gap-2">
+                    <span class="truncate text-on-surface">{{ option.label }}</span>
+                    @if (option.badge) {
+                      <span class="inline-flex items-center rounded-full bg-primary-container px-2 py-0.5 text-label-sm text-on-primary-container shrink-0">
+                        {{ option.badge }}
+                      </span>
+                    }
+                    @if (option.warnings.length > 0) {
+                      <span class="mi mi-fill text-amber-500 text-base shrink-0" aria-hidden="true"
+                        [title]="option.warnings.join(' ')">warning</span>
+                    }
+                  </span>
+                  @if (option.warnings.length > 0) {
+                    <span class="mt-0.5 block text-body-sm text-amber-700 dark:text-amber-300">{{ option.warnings.join(' ') }}</span>
+                  }
+                </span>
+                @if (option.lastAssigned) {
+                  <span class="shrink-0 whitespace-nowrap text-label-md text-on-surface-variant">{{ option.lastAssigned }}</span>
+                }
+              </button>
+              @if (option.totalHistoryCount > 0) {
+                <button type="button" (click)="openHistory(option, $event)"
+                  class="ms-chip ms-chip-neutral shrink-0"
+                  title="Show assignment history">
+                  <span class="mi text-base" aria-hidden="true">history</span>
+                  History
+                  @if (option.historyCount > 0) {
+                    <span class="tabular-nums text-on-surface-variant">{{ option.historyCount }}x</span>
+                  }
+                </button>
+              }
+            </div>
+          }
+          @if (options.length === 0 && !freeTextCandidate) {
+            <p class="px-4 py-6 text-body-md text-on-surface-variant text-center">No publishers found.</p>
+          }
+        </div>
       </div>
     </div>
   }
 
   @if (historyModalFor) {
-    <div class="ms-modal-backdrop"
+    <div animate.leave="m3-leave" class="ms-modal-backdrop z-[125] items-end px-0 font-sans text-left text-body-md font-normal normal-case not-italic leading-normal tracking-normal text-on-surface whitespace-normal sm:items-center sm:px-4"
       (click)="closeHistory($event)">
-      <div class="ms-modal-panel max-w-2xl"
+      <div class="ms-modal-panel m3-sheet max-w-2xl"
         (click)="$event.stopPropagation()">
-        <div class="flex items-start justify-between gap-3 mb-3">
+        <div class="flex items-start justify-between gap-3 mb-4">
           <div class="min-w-0">
-            <h3 class="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-slate-100 min-w-0">
-              <i class="bi bi-clock-history text-primary-600 dark:text-primary-400 shrink-0"></i>
+            <h3 class="flex items-center gap-2 text-title-lg text-on-surface min-w-0">
+              <span class="mi text-2xl text-m3-primary shrink-0" aria-hidden="true">history</span>
               <span class="truncate">Assignment History - {{ historyModalFor.label }}</span>
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
+            <p class="mt-1 text-body-sm text-on-surface-variant">
               {{ historyTimeline.length }} {{ historyTimeline.length === 1 ? 'assignment' : 'assignments' }} in the last 12 months
             </p>
           </div>
           <button type="button" (click)="closeHistory($event)"
-            class="ms-btn ms-btn-ghost h-8 w-8 shrink-0"
+            class="icon-btn shrink-0"
             aria-label="Close history">
-            <i class="bi bi-x-lg"></i>
+            <span class="mi" aria-hidden="true">close</span>
           </button>
         </div>
-        <div class="max-h-[65vh] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700">
+        <div class="max-h-[65vh] overflow-y-auto divide-y divide-outline-variant">
           @for (entry of historyTimeline; track $index) {
-            <div class="py-2">
+            <div class="py-3">
               <div class="flex items-start justify-between gap-3">
                 <span class="flex items-start gap-2 min-w-0">
-                  <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300 ring-1 ring-inset ring-slate-600/10 dark:ring-slate-400/10 shrink-0 whitespace-nowrap">
+                  <span class="m3-badge px-2 text-label-sm shrink-0 whitespace-nowrap">
                     {{ entry.label }}
                   </span>
                   @if (entry.title) {
-                    <span class="text-sm text-slate-700 dark:text-slate-300 break-words">{{ entry.title }}</span>
+                    <span class="text-body-md text-on-surface break-words">{{ entry.title }}</span>
                   }
                 </span>
-                <span class="text-xs text-slate-400 dark:text-slate-500 shrink-0">
+                <span class="text-body-sm text-on-surface-variant shrink-0">
                   {{ formatEventDate(entry.date) }}
                 </span>
               </div>
               @if (entry.partner) {
-                <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  <i class="bi bi-person-plus text-[11px]"></i>
+                <p class="mt-1 flex items-center gap-1 text-body-sm text-on-surface-variant">
+                  <span class="mi text-sm" aria-hidden="true">person_add</span>
                   with {{ partnerLabel(entry.partner) }}
                 </p>
               }

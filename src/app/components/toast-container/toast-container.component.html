@@ -1,8 +1,8 @@
 @if (toastService.toast(); as t) {
   <div
-    class="pointer-events-none fixed inset-0 z-[100] flex justify-end items-start pt-4 pr-4 sm:pt-5 sm:pr-6">
+    class="pointer-events-none fixed inset-x-0 bottom-24 lg:bottom-6 lg:left-24 z-[200] flex justify-center lg:justify-start px-4 lg:px-0">
     <div
-      class="pointer-events-auto max-w-sm w-full sm:w-auto min-w-[min(100%,280px)] rounded-lg border shadow-soft-lg px-4 py-3 text-sm font-medium leading-snug toast-slide-in"
+      class="pointer-events-auto max-w-sm w-full sm:w-auto min-w-[min(100%,280px)] bg-inverse-surface text-inverse-on-surface rounded-m3-xs shadow-m3-3 px-4 py-3.5 text-body-md toast-slide-in"
       [ngClass]="variantClass(t.variant)"
       [attr.role]="t.variant === 'error' ? 'alert' : 'status'"
       [attr.aria-live]="t.variant === 'error' ? 'assertive' : 'polite'">

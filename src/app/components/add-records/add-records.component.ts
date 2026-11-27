@@ -52,6 +52,8 @@ export class AddRecordsComponent {
   protected fieldMissionary = false;
   protected inactive = false;
   protected showPioneerDates = false;
+  /** Whether the publisher editor dialog is open. */
+  protected formOpen = false;
   /** Multiple auxiliary stints (e.g. Sep–Apr, then approved again later in the service year). */
   protected auxiliaryPeriods: { approvedOn: string; endedOn: string }[] = [
     { approvedOn: '', endedOn: '' },
@@ -222,8 +224,8 @@ export class AddRecordsComponent {
         : month;
     });
     await this.loadPioneerProfileForPublisher(record.publisher_name);
-    this.toast.showSuccess(`Opened: ${record.publisher_name}`);
     this.captureEditBaseline();
+    this.formOpen = true;
     this.cdr.detectChanges();
   }
 
@@ -314,6 +316,18 @@ export class AddRecordsComponent {
     this.onResetForm();
   }
 
+  /** Opens the editor dialog with a blank form for a new publisher. */
+  protected openNewForm(): void {
+    this.onResetForm();
+    this.formOpen = true;
+    this.cdr.markForCheck();
+  }
+
+  /** Closes the editor dialog and discards unsaved form state. */
+  protected closeForm(): void {
+    this.onResetForm();
+  }
+
   protected togglePioneerDates(): void {
     this.showPioneerDates = !this.showPioneerDates;
     this.cdr.markForCheck();
@@ -367,6 +381,7 @@ export class AddRecordsComponent {
     this.fieldMissionary = false;
     this.inactive = false;
     this.showPioneerDates = false;
+    this.formOpen = false;
     this.auxiliaryPeriods = [{ approvedOn: '', endedOn: '' }];
     this.regularPioneerPeriods = [{ approvedOn: '', stoppedOn: '' }];
     this.monthlyRecords = this.createDefaultMonths();
@@ -409,6 +424,7 @@ export class AddRecordsComponent {
     } else {
       this.prefillSourceRecord = null;
       this.publisherName = intent.publisherName;
+      this.formOpen = true;
     }
 
     if (intent.month) {

@@ -528,15 +528,15 @@ export class SearchRecordsComponent implements OnInit, OnDestroy {
       plotB - (hrs / maxH) * (plotB - plotT);
 
     const strokes = [
-      '#0d9488',
       '#4f46e5',
+      '#0d9488',
       '#d97706',
-      '#dc2626',
+      '#be185d',
       '#7c3aed',
       '#15803d',
       '#0369a1',
-      '#be185d',
-      '#57534e',
+      '#dc2626',
+      '#6f6f85',
       '#ea580c',
     ];
 

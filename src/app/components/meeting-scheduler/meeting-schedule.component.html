@@ -1,220 +1,204 @@
-<section class="px-4 py-6 sm:px-6 md:p-8 max-w-7xl mx-auto min-w-0 space-y-6">
+<section class="m3-page max-w-7xl min-w-0 space-y-4">
 
   <!-- Page header -->
-  <div class="flex flex-wrap items-start justify-between gap-4">
-    <div class="flex items-center gap-3.5">
-      <div class="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 text-white text-xl shadow-soft-lg ring-1 ring-white/20">
-        <i class="bi" [class.bi-journal-bookmark-fill]="mode === 'midweek'" [class.bi-mic-fill]="mode === 'weekend'"></i>
-      </div>
-      <div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">{{ pageTitle }}</h1>
-          <span
-            class="ms-badge border-0 bg-violet-50 dark:bg-violet-900/30 text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 ring-violet-600/15 dark:ring-violet-400/25"
-            title="This module is in its testing phase. Please double-check generated schedules before publishing them.">
-            <i class="bi bi-flask"></i>
-            Beta
-          </span>
-        </div>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ pageSubtitle }}</p>
-      </div>
+  <div class="flex items-center gap-3.5">
+    <div class="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-m3-lg bg-primary-container text-on-primary-container">
+      <span class="mi mi-fill text-2xl" aria-hidden="true">{{ mode === 'midweek' ? 'collections_bookmark' : mode === 'weekend' ? 'mic' : '' }}</span>
     </div>
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h1 class="m3-page-title">{{ pageTitle }}</h1>
+        <span
+          class="m3-badge bg-tertiary-container text-on-tertiary-container"
+          title="This module is in its testing phase. Please double-check generated schedules before publishing them.">
+          <span class="mi text-sm" aria-hidden="true">science</span>
+          Beta
+        </span>
+      </div>
+      <p class="m3-page-subtitle">{{ pageSubtitle }}</p>
+    </div>
+  </div>
 
-    <div class="flex flex-wrap items-center gap-2">
-      @if (mode === 'midweek') {
-        <button type="button" (click)="onRequestGenerate('slips')"
-          [disabled]="loading || generating"
-          class="ms-btn ms-btn-secondary">
-          <i class="bi bi-card-text"></i>
-          Print Slips
+  <!-- Month toolbar: month and output actions, pinned under the app bar on desktop -->
+  <div class="m3-card top-[4.5rem] z-30 shadow-m3-1 lg:sticky">
+    <div class="flex flex-col gap-3 px-3 py-3 sm:px-4 xl:flex-row xl:items-center xl:justify-between">
+      <!-- Month navigator -->
+      <div class="flex items-center justify-between gap-1 xl:justify-start">
+        <button type="button" (click)="onPreviousMonth()" [disabled]="loading"
+          class="icon-btn"
+          title="Previous month" aria-label="Previous month">
+          <span class="mi" aria-hidden="true">chevron_left</span>
         </button>
-      }
-      <button type="button" (click)="onOpenPreview()"
-        [disabled]="loading || generating"
-        class="ms-btn ms-btn-secondary">
-        @if (previewLoading) {
-          <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
-          Rendering...
-        } @else {
-          <i class="bi bi-eye"></i>
-          Preview
-        }
-      </button>
-      <button type="button" (click)="onRequestGenerate('png')"
-        [disabled]="loading || generating"
-        class="ms-btn ms-btn-secondary">
-        @if (downloadingPng) {
-          <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
-          Saving...
-        } @else {
-          <i class="bi bi-file-earmark-image"></i>
-          Save as PNG
-        }
-      </button>
-      <button type="button" (click)="onRequestGenerate('pdf')"
-        [disabled]="loading || generating"
-        class="ms-btn ms-btn-secondary">
-        @if (downloadingPdf) {
-          <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
-          Saving...
-        } @else {
-          <i class="bi bi-file-earmark-pdf"></i>
-          Save as PDF
-        }
-      </button>
-      <button type="button" (click)="onRequestGenerate('print')"
-        [disabled]="loading || generating"
-        class="ms-btn ms-btn-primary">
-        @if (printingMonth) {
-          <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
-          Preparing...
-        } @else {
-          <i class="bi bi-printer"></i>
-          Print Schedule
-        }
-      </button>
-    </div>
-  </div>
+        <span class="min-w-[150px] whitespace-nowrap text-center text-title-lg tabular-nums text-on-surface">{{ monthLabel }}</span>
+        <button type="button" (click)="onNextMonth()" [disabled]="loading"
+          class="icon-btn"
+          title="Next month" aria-label="Next month">
+          <span class="mi" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
 
-  <!-- Month overview dashboard -->
-  <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-    <div class="group ms-card flex items-center gap-3 p-4">
-      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 transition-transform duration-200 group-hover:scale-105">
-        <i class="bi bi-calendar2-week"></i>
-      </div>
-      <div class="min-w-0">
-        <p class="text-xl font-semibold leading-tight tabular-nums text-slate-900 dark:text-slate-100">
-          {{ monthStats.planned }}<span class="text-sm font-medium text-slate-400 dark:text-slate-500"> / {{ monthStats.mondays }}</span>
-        </p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Weeks planned</p>
-      </div>
-    </div>
-
-    <div class="group ms-card flex items-center gap-3 p-4">
-      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-105">
-        <i class="bi bi-check2-circle"></i>
-      </div>
-      <div class="min-w-0">
-        <p class="text-xl font-semibold leading-tight tabular-nums text-slate-900 dark:text-slate-100">{{ monthStats.fullyAssigned }}</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Fully assigned</p>
-      </div>
-    </div>
-
-    <div class="group ms-card flex items-center gap-3 p-4">
-      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105"
-        [class]="monthStats.openSlots > 0
-          ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400'
-          : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'">
-        <i class="bi bi-person-dash"></i>
-      </div>
-      <div class="min-w-0">
-        <p class="text-xl font-semibold leading-tight tabular-nums text-slate-900 dark:text-slate-100">{{ monthStats.openSlots }}</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Open assignments</p>
-      </div>
-    </div>
-
-    @if (mode === 'midweek') {
-      <button type="button" (click)="openUsageModal()" title="Import usage this month"
-        class="group ms-card flex items-center gap-3 p-4 text-left hover:shadow-soft-lg hover:border-primary-200 dark:hover:border-primary-800/60 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 transition-transform duration-200 group-hover:scale-105">
-          <i class="bi bi-activity"></i>
-        </div>
-        <div class="min-w-0">
-          <p class="text-xl font-semibold leading-tight tabular-nums text-slate-900 dark:text-slate-100">{{ importUsage?.thisMonth ?? 0 }}</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Imports this month <i class="bi bi-box-arrow-up-right text-[10px]"></i></p>
-        </div>
-      </button>
-    }
-  </div>
-
-  <!-- Month navigator -->
-  <div class="ms-card flex flex-wrap items-center gap-3 px-4 py-3">
-    <div class="flex items-center gap-1">
-      <button type="button" (click)="onPreviousMonth()" [disabled]="loading"
-        class="ms-btn ms-btn-ghost h-9 w-9 disabled:opacity-40"
-        title="Previous month" aria-label="Previous month">
-        <i class="bi bi-chevron-left"></i>
-      </button>
-      <span class="min-w-[150px] text-center text-sm font-semibold tabular-nums text-slate-800 dark:text-slate-200">{{ monthLabel }}</span>
-      <button type="button" (click)="onNextMonth()" [disabled]="loading"
-        class="ms-btn ms-btn-ghost h-9 w-9 disabled:opacity-40"
-        title="Next month" aria-label="Next month">
-        <i class="bi bi-chevron-right"></i>
-      </button>
-    </div>
-    @if (mode === 'midweek') {
-      <div class="flex items-center gap-2 ml-auto">
-        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Card view</span>
-        <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
-          <button type="button"
-            (click)="setSummaryView('workbook')"
-            class="rounded-md px-3 py-1 text-xs font-semibold transition-colors"
-            [class.bg-white]="summaryView === 'workbook'"
-            [class.dark:bg-slate-600]="summaryView === 'workbook'"
-            [class.shadow-sm]="summaryView === 'workbook'"
-            [class.text-slate-800]="summaryView === 'workbook'"
-            [class.dark:text-slate-100]="summaryView === 'workbook'"
-            [class.text-slate-500]="summaryView !== 'workbook'"
-            [class.dark:text-slate-400]="summaryView !== 'workbook'">
-            <i class="bi bi-file-earmark-richtext"></i> Workbook
-          </button>
-          <button type="button"
-            (click)="setSummaryView('form')"
-            class="rounded-md px-3 py-1 text-xs font-semibold transition-colors"
-            [class.bg-white]="summaryView === 'form'"
-            [class.dark:bg-slate-600]="summaryView === 'form'"
-            [class.shadow-sm]="summaryView === 'form'"
-            [class.text-slate-800]="summaryView === 'form'"
-            [class.dark:text-slate-100]="summaryView === 'form'"
-            [class.text-slate-500]="summaryView !== 'form'"
-            [class.dark:text-slate-400]="summaryView !== 'form'">
-            <i class="bi bi-list-ul"></i> Compact
-          </button>
-        </div>
-      </div>
-      <label class="flex items-center gap-2">
-        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Workbook language</span>
-        <select
-          [ngModel]="importLanguage"
-          (ngModelChange)="onImportLanguageChange($event)"
-          name="importLanguage"
-          class="ms-field w-auto">
-          @for (language of importLanguages; track language.code) {
-            <option [value]="language.code">{{ language.label }}</option>
+      <!-- Output actions -->
+      <div class="-mx-3 flex items-center gap-2 overflow-x-auto px-3 sm:mx-0 sm:px-0">
+        <div class="inline-flex shrink-0 divide-x divide-outline overflow-hidden rounded-full border border-outline">
+          @if (mode === 'midweek') {
+            <button type="button" (click)="onRequestGenerate('slips')"
+              [disabled]="loading || generating"
+              class="inline-flex h-10 shrink-0 items-center gap-2 px-4 text-label-lg text-on-surface transition-colors duration-200 ease-m3 hover:bg-on-surface/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary disabled:pointer-events-none disabled:opacity-40">
+              <span class="mi text-lg" aria-hidden="true">assignment</span>
+              Print Slips
+            </button>
           }
-        </select>
-      </label>
-    }
+          <button type="button" (click)="onOpenPreview()"
+            [disabled]="loading || generating"
+            class="inline-flex h-10 shrink-0 items-center gap-2 px-4 text-label-lg text-on-surface transition-colors duration-200 ease-m3 hover:bg-on-surface/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary disabled:pointer-events-none disabled:opacity-40">
+            @if (previewLoading) {
+              <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+              Rendering...
+            } @else {
+              <span class="mi text-lg" aria-hidden="true">visibility</span>
+              Preview
+            }
+          </button>
+          <button type="button" (click)="onRequestGenerate('png')"
+            [disabled]="loading || generating"
+            class="inline-flex h-10 shrink-0 items-center gap-2 px-4 text-label-lg text-on-surface transition-colors duration-200 ease-m3 hover:bg-on-surface/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary disabled:pointer-events-none disabled:opacity-40">
+            @if (downloadingPng) {
+              <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+              Saving...
+            } @else {
+              <span class="mi text-lg" aria-hidden="true">image</span>
+              Save as PNG
+            }
+          </button>
+          <button type="button" (click)="onRequestGenerate('pdf')"
+            [disabled]="loading || generating"
+            class="inline-flex h-10 shrink-0 items-center gap-2 px-4 text-label-lg text-on-surface transition-colors duration-200 ease-m3 hover:bg-on-surface/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary disabled:pointer-events-none disabled:opacity-40">
+            @if (downloadingPdf) {
+              <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+              Saving...
+            } @else {
+              <span class="mi text-lg" aria-hidden="true">picture_as_pdf</span>
+              Save as PDF
+            }
+          </button>
+        </div>
+        <button type="button" (click)="onRequestGenerate('print')"
+          [disabled]="loading || generating"
+          class="ms-btn ms-btn-primary shrink-0">
+          @if (printingMonth) {
+            <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
+            Preparing...
+          } @else {
+            <span class="mi text-lg" aria-hidden="true">print</span>
+            Print Schedule
+          }
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Month status and view options -->
+  <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div class="-mx-4 flex items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <span class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-m3-sm border border-outline-variant px-3 text-label-lg text-on-surface">
+          <span class="mi text-lg text-m3-primary" aria-hidden="true">calendar_month</span>
+          <span class="tabular-nums">{{ monthStats.planned }}<span class="text-on-surface-variant"> / {{ monthStats.mondays }}</span></span>
+          <span class="text-on-surface-variant">Weeks planned</span>
+        </span>
+        <span class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-m3-sm border border-outline-variant px-3 text-label-lg text-on-surface">
+          <span class="mi text-lg text-emerald-600 dark:text-emerald-400" aria-hidden="true">check_circle</span>
+          <span class="tabular-nums">{{ monthStats.fullyAssigned }}</span>
+          <span class="text-on-surface-variant">Fully assigned</span>
+        </span>
+        <span class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-m3-sm border border-outline-variant px-3 text-label-lg text-on-surface transition-colors duration-200 ease-m3"
+          [class]="monthStats.openSlots > 0
+            ? 'border-transparent bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100'
+            : ''">
+          <span class="mi text-lg" aria-hidden="true">person_remove</span>
+          <span class="tabular-nums">{{ monthStats.openSlots }}</span>
+          <span class="opacity-80">Open assignments</span>
+        </span>
+        @if (mode === 'midweek') {
+          <button type="button" (click)="openUsageModal()" title="Import usage this month"
+            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-m3-sm border border-outline-variant px-3 text-label-lg text-on-surface transition-colors duration-200 ease-m3 hover:bg-on-surface/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary">
+            <span class="mi text-lg text-m3-primary" aria-hidden="true">monitoring</span>
+            <span class="tabular-nums">{{ importUsage?.thisMonth ?? 0 }}</span>
+            <span class="text-on-surface-variant">Imports this month</span>
+            <span class="mi text-sm text-on-surface-variant" aria-hidden="true">open_in_new</span>
+          </button>
+        }
+      </div>
+
+      @if (mode === 'midweek') {
+        <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
+          <div class="flex items-center gap-2" title="Card view">
+            <span class="text-label-lg text-on-surface-variant lg:sr-only 2xl:not-sr-only">Card view</span>
+            <div class="inline-flex rounded-full border border-outline overflow-hidden">
+              <button type="button"
+                (click)="setSummaryView('workbook')"
+                class="inline-flex h-8 items-center gap-1.5 px-3 text-label-lg transition-colors duration-200 ease-m3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary"
+                [class.bg-secondary-container]="summaryView === 'workbook'"
+                [class.text-on-secondary-container]="summaryView === 'workbook'"
+                [class.text-on-surface]="summaryView !== 'workbook'"
+                [class.hover:bg-surface-container-highest]="summaryView !== 'workbook'">
+                <span class="mi text-lg" aria-hidden="true">article</span> Workbook
+              </button>
+              <button type="button"
+                (click)="setSummaryView('form')"
+                class="inline-flex h-8 items-center gap-1.5 border-l border-outline px-3 text-label-lg transition-colors duration-200 ease-m3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-m3-primary"
+                [class.bg-secondary-container]="summaryView === 'form'"
+                [class.text-on-secondary-container]="summaryView === 'form'"
+                [class.text-on-surface]="summaryView !== 'form'"
+                [class.hover:bg-surface-container-highest]="summaryView !== 'form'">
+                <span class="mi text-lg" aria-hidden="true">view_list</span> Compact
+              </button>
+            </div>
+          </div>
+          <label class="flex items-center gap-2" title="Workbook language">
+            <span class="text-label-lg text-on-surface-variant lg:sr-only 2xl:not-sr-only">Workbook language</span>
+            <select
+              [ngModel]="importLanguage"
+              (ngModelChange)="onImportLanguageChange($event)"
+              name="importLanguage"
+              class="ms-field h-8 w-auto rounded-full py-0">
+              @for (language of importLanguages; track language.code) {
+                <option [value]="language.code">{{ language.label }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      }
   </div>
 
   <!-- Week cards -->
   @if (loading) {
     <div class="space-y-4" aria-label="Loading schedule">
       @for (i of [0, 1, 2]; track i) {
-        <div class="relative ms-card p-0 animate-pulse" [style.animation-delay.ms]="i * 150">
-          <span class="absolute inset-y-0 left-0 w-1.5 rounded-l-2xl bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>
-          <div class="pl-5 pr-4 py-3.5 flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-700">
+        <div class="relative m3-card p-0 animate-pulse" [style.animation-delay.ms]="i * 150">
+          <span class="absolute inset-y-0 left-0 w-1.5 rounded-l-m3-lg bg-outline-variant" aria-hidden="true"></span>
+          <div class="pl-5 pr-4 py-3.5 flex items-center justify-between gap-3 border-b border-outline-variant">
             <div class="flex items-center gap-2.5">
-              <div class="h-4 w-40 rounded bg-slate-200 dark:bg-slate-700"></div>
-              <div class="h-5 w-24 rounded-full bg-slate-100 dark:bg-slate-700/70"></div>
+              <div class="h-4 w-40 rounded-m3-xs bg-on-surface/10"></div>
+              <div class="h-5 w-24 rounded-full bg-on-surface/5"></div>
             </div>
             <div class="flex items-center gap-1.5">
-              <div class="h-7 w-20 rounded-lg bg-slate-100 dark:bg-slate-700/70"></div>
-              <div class="h-7 w-14 rounded-lg bg-slate-100 dark:bg-slate-700/70"></div>
+              <div class="h-7 w-20 rounded-m3-sm bg-on-surface/5"></div>
+              <div class="h-7 w-14 rounded-m3-sm bg-on-surface/5"></div>
             </div>
           </div>
           <div class="pl-5 pr-4 py-4 space-y-2.5">
             <div class="flex items-center justify-between gap-3">
-              <div class="h-3 w-1/3 rounded bg-slate-100 dark:bg-slate-700/70"></div>
-              <div class="h-5 w-24 rounded-full bg-slate-100 dark:bg-slate-700/70"></div>
+              <div class="h-3 w-1/3 rounded-m3-xs bg-on-surface/5"></div>
+              <div class="h-5 w-24 rounded-full bg-on-surface/5"></div>
             </div>
             <div class="flex items-center justify-between gap-3">
-              <div class="h-3 w-2/5 rounded bg-slate-100 dark:bg-slate-700/70"></div>
-              <div class="h-5 w-28 rounded-full bg-slate-100 dark:bg-slate-700/70"></div>
+              <div class="h-3 w-2/5 rounded-m3-xs bg-on-surface/5"></div>
+              <div class="h-5 w-28 rounded-full bg-on-surface/5"></div>
             </div>
             <div class="flex items-center justify-between gap-3">
-              <div class="h-3 w-1/4 rounded bg-slate-100 dark:bg-slate-700/70"></div>
-              <div class="h-5 w-20 rounded-full bg-slate-100 dark:bg-slate-700/70"></div>
+              <div class="h-3 w-1/4 rounded-m3-xs bg-on-surface/5"></div>
+              <div class="h-5 w-20 rounded-full bg-on-surface/5"></div>
             </div>
           </div>
         </div>
@@ -225,31 +209,31 @@
       @for (monday of mondays; track monday) {
         @let week = weekFor(monday);
 
-        <div class="relative ms-card hover:shadow-soft-lg transition-shadow duration-200">
+        <div class="relative m3-card">
           <!-- z-20 keeps the strip above the editor's sticky footer (z-10). -->
-          <span class="absolute inset-y-0 left-0 z-20 w-1.5 rounded-l-2xl pointer-events-none {{ weekAccent(week) }}" aria-hidden="true"></span>
+          <span class="absolute inset-y-0 left-0 z-20 w-1.5 rounded-l-m3-lg pointer-events-none {{ weekAccent(week) }}" aria-hidden="true"></span>
 
-          <div class="pl-5 pr-4 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-700 rounded-t-2xl">
+          <div class="pl-5 pr-4 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant rounded-t-m3-lg">
             <div class="flex flex-wrap items-center gap-2.5">
-              <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200">{{ formatWeekLabel(monday) }}</h3>
+              <h3 class="text-title-sm text-on-surface">{{ formatWeekLabel(monday) }}</h3>
               @if (week) {
                 @if (weekTypeLabel(week)) {
-                  <span class="ms-badge bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 ring-amber-600/15 dark:ring-amber-400/20">
+                  <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-label-md bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
                     {{ weekTypeLabel(week) }}
                   </span>
                 }
                 @if (week.weekly_bible_reading) {
-                  <span class="text-xs text-slate-400 dark:text-slate-500">{{ week.weekly_bible_reading }}</span>
+                  <span class="text-body-sm text-on-surface-variant">{{ week.weekly_bible_reading }}</span>
                 }
                 @let unassigned = unassignedCount(week);
                 @if (unassigned > 0) {
-                  <span class="ms-badge bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 ring-red-600/15 dark:ring-red-400/20">
-                    <i class="bi bi-person-dash"></i>
+                  <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-label-md bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200">
+                    <span class="mi text-sm" aria-hidden="true">person_remove</span>
                     {{ unassigned }} unassigned
                   </span>
                 } @else if (week.week_type !== 'no_meeting') {
-                  <span class="ms-badge bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 ring-emerald-600/15 dark:ring-emerald-400/20">
-                    <i class="bi bi-check-circle"></i>
+                  <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-label-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
+                    <span class="mi text-sm" aria-hidden="true">check_circle</span>
                     Fully assigned
                   </span>
                 }
@@ -267,7 +251,7 @@
                       <span class="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
                       Importing...
                     } @else {
-                      <i class="bi bi-cloud-download"></i>
+                      <span class="mi text-base" aria-hidden="true">cloud_download</span>
                       Import program
                     }
                   </button>
@@ -277,14 +261,14 @@
                     class="ms-chip ms-chip-neutral"
                     [disabled]="saving || importing !== null"
                     (click)="onEditWeek(week)">
-                    <i class="bi bi-pencil"></i>
+                    <span class="mi text-base" aria-hidden="true">edit</span>
                     Edit
                   </button>
                   <button type="button"
                     class="ms-chip ms-chip-danger"
                     [disabled]="deletingId === week.id || saving"
                     (click)="onRequestDelete(week)">
-                    <i class="bi bi-trash"></i>
+                    <span class="mi text-base" aria-hidden="true">delete</span>
                     Remove
                   </button>
                 } @else {
@@ -292,7 +276,7 @@
                     class="ms-chip ms-chip-neutral"
                     [disabled]="saving || importing !== null"
                     (click)="onAddWeek(monday)">
-                    <i class="bi bi-plus-lg"></i>
+                    <span class="mi text-base" aria-hidden="true">add</span>
                     Add program
                   </button>
                 }
@@ -301,21 +285,37 @@
           </div>
 
           @if (isEditing(monday) && draft) {
-            <div class="p-4 sm:p-5">
-              <app-meeting-week-editor
-                [week]="draft"
-                [mode]="mode"
-                [publishers]="publishers"
-                [history]="history"
-                [historyDetail]="historyDetail"
-                [language]="importLanguage"
-                [saving]="saving"
-                (save)="onSaveDraft()"
-                (cancelEdit)="onCancelEdit()" />
+            <!-- Week editor: wide dialog on desktop, full-screen on phones -->
+            <div animate.leave="m3-leave" class="m3-scrim z-[110] px-0 sm:px-4" role="dialog" aria-modal="true">
+              <div class="m3-dialog m3-dialog-full bg-surface-container-lowest sm:h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-2rem)] sm:max-w-[min(100rem,calc(100vw-2rem))]">
+                <div class="m3-dialog-bar">
+                  <button type="button" class="icon-btn" [disabled]="saving" (click)="onCancelEdit()" aria-label="Close">
+                    <span class="mi" aria-hidden="true">close</span>
+                  </button>
+                  <div class="min-w-0 flex-1">
+                    <h2 class="truncate text-title-lg text-on-surface">{{ formatWeekLabel(monday) }}</h2>
+                    <p class="truncate text-body-sm text-on-surface-variant">{{ pageTitle }}</p>
+                  </div>
+                </div>
+                <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 sm:px-5 sm:pt-5">
+                  <app-meeting-week-editor
+                    [week]="draft"
+                    [mode]="mode"
+                    [publishers]="publishers"
+                    [history]="history"
+                    [historyDetail]="historyDetail"
+                    [language]="importLanguage"
+                    [saving]="saving"
+                    (save)="onSaveDraft()"
+                    (cancelEdit)="onCancelEdit()" />
+                </div>
+              </div>
             </div>
-          } @else if (week) {
+          }
+
+          @if (week) {
             <!-- Read-only summary -->
-            <div class="pl-5 pr-4 py-4 text-sm">
+            <div class="pl-5 pr-4 py-4 text-body-md">
               @if (mode === 'midweek' && summaryView === 'workbook') {
                 <app-meeting-week-workbook
                   [week]="week"
@@ -326,81 +326,81 @@
                   [language]="importLanguage" />
               } @else if (week.week_type === 'no_meeting') {
                 <div class="flex flex-col gap-0.5">
-                  <span class="font-medium text-slate-700 dark:text-slate-200">
+                  <span class="text-title-sm text-on-surface">
                     {{ week.no_meeting_reason || 'Assembly or convention' }}
                   </span>
-                  <span class="text-slate-500 dark:text-slate-400">
+                  <span class="text-on-surface-variant">
                     No meeting this week{{ week.notes ? ' — ' + week.notes : '.' }}
                   </span>
                 </div>
               } @else if (mode === 'midweek') {
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-3">
                   <div class="flex flex-col gap-1">
-                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">Chairman</span>
+                    <span class="text-label-md text-on-surface-variant">Chairman</span>
                     <span>
                       @if (week.chairman_name) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                          <i class="bi bi-person text-slate-400 dark:text-slate-500"></i>{{ personName(week.chairman_name) }}
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                          <span class="mi text-base text-on-surface-variant" aria-hidden="true">person</span>{{ personName(week.chairman_name) }}
                         </span>
                       } @else {
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 dark:border-amber-700 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                          <i class="bi bi-person-dash"></i>Unassigned
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-400 dark:border-amber-600 px-2.5 py-1 text-label-md text-amber-700 dark:text-amber-300">
+                          <span class="mi text-base" aria-hidden="true">person_remove</span>Unassigned
                         </span>
                       }
                     </span>
                   </div>
                   <div class="flex flex-col gap-1">
-                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">Opening Prayer</span>
+                    <span class="text-label-md text-on-surface-variant">Opening Prayer</span>
                     <span>
                       @if (week.opening_prayer_name) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                          <i class="bi bi-person text-slate-400 dark:text-slate-500"></i>{{ personName(week.opening_prayer_name) }}
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                          <span class="mi text-base text-on-surface-variant" aria-hidden="true">person</span>{{ personName(week.opening_prayer_name) }}
                         </span>
                       } @else {
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 dark:border-amber-700 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                          <i class="bi bi-person-dash"></i>Unassigned
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-400 dark:border-amber-600 px-2.5 py-1 text-label-md text-amber-700 dark:text-amber-300">
+                          <span class="mi text-base" aria-hidden="true">person_remove</span>Unassigned
                         </span>
                       }
                     </span>
                   </div>
                   <div class="flex flex-col gap-1">
-                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">Closing Prayer</span>
+                    <span class="text-label-md text-on-surface-variant">Closing Prayer</span>
                     <span>
                       @if (week.closing_prayer_name) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                          <i class="bi bi-person text-slate-400 dark:text-slate-500"></i>{{ personName(week.closing_prayer_name) }}
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                          <span class="mi text-base text-on-surface-variant" aria-hidden="true">person</span>{{ personName(week.closing_prayer_name) }}
                         </span>
                       } @else {
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 dark:border-amber-700 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                          <i class="bi bi-person-dash"></i>Unassigned
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-400 dark:border-amber-600 px-2.5 py-1 text-label-md text-amber-700 dark:text-amber-300">
+                          <span class="mi text-base" aria-hidden="true">person_remove</span>Unassigned
                         </span>
                       }
                     </span>
                   </div>
                 </div>
                 @if (week.parts.length > 0) {
-                  <div class="mt-3 divide-y divide-slate-100 dark:divide-slate-700/70 border-t border-slate-100 dark:border-slate-700/70">
+                  <div class="mt-3 divide-y divide-outline-variant border-t border-outline-variant">
                     @for (part of week.parts; track $index) {
-                      <div class="flex items-center justify-between gap-3 py-1.5">
+                      <div class="flex items-center justify-between gap-3 py-2">
                         <span class="flex items-center gap-2 min-w-0">
-                          <span class="truncate text-slate-600 dark:text-slate-300">{{ part.title }}</span>
+                          <span class="truncate text-on-surface">{{ part.title }}</span>
                           @if (part.duration_minutes) {
-                            <span class="shrink-0 rounded-md bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-slate-500 dark:text-slate-400">{{ part.duration_minutes }} min</span>
+                            <span class="shrink-0 rounded-m3-xs bg-surface-container-high px-1.5 py-0.5 text-label-sm tabular-nums text-on-surface-variant">{{ part.duration_minutes }} min</span>
                           }
                         </span>
                         <span class="flex items-center gap-1.5 shrink-0">
                           @if (part.assignee_name) {
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                              <i class="bi bi-person text-slate-400 dark:text-slate-500"></i>{{ personName(part.assignee_name) }}
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                              <span class="mi text-base text-on-surface-variant" aria-hidden="true">person</span>{{ personName(part.assignee_name) }}
                             </span>
                           } @else {
-                            <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 dark:border-amber-700 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                              <i class="bi bi-person-dash"></i>Unassigned
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-400 dark:border-amber-600 px-2.5 py-1 text-label-md text-amber-700 dark:text-amber-300">
+                              <span class="mi text-base" aria-hidden="true">person_remove</span>Unassigned
                             </span>
                           }
                           @if (part.assistant_name) {
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                              <i class="bi bi-person-plus text-slate-400 dark:text-slate-500"></i>{{ personName(part.assistant_name) }}
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                              <span class="mi text-base text-on-surface-variant" aria-hidden="true">person_add</span>{{ personName(part.assistant_name) }}
                             </span>
                           }
                         </span>
@@ -411,83 +411,81 @@
               } @else {
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
                   <div class="flex flex-col gap-1">
-                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">Chairman</span>
+                    <span class="text-label-md text-on-surface-variant">Chairman</span>
                     <span>
                       @if (week.weekend_chairman_name) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                          <i class="bi bi-person text-slate-400 dark:text-slate-500"></i>{{ personName(week.weekend_chairman_name) }}
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                          <span class="mi text-base text-on-surface-variant" aria-hidden="true">person</span>{{ personName(week.weekend_chairman_name) }}
                         </span>
                       } @else {
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 dark:border-amber-700 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                          <i class="bi bi-person-dash"></i>Unassigned
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-400 dark:border-amber-600 px-2.5 py-1 text-label-md text-amber-700 dark:text-amber-300">
+                          <span class="mi text-base" aria-hidden="true">person_remove</span>Unassigned
                         </span>
                       }
                     </span>
                   </div>
                   <div class="flex flex-col gap-1">
-                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">Prayers (open / close)</span>
+                    <span class="text-label-md text-on-surface-variant">Prayers (open / close)</span>
                     <span class="flex flex-wrap items-center gap-1.5">
-                      <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
                         {{ personName(week.weekend_opening_prayer_name) }}
                       </span>
-                      <span class="text-slate-300 dark:text-slate-600">/</span>
-                      <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
+                      <span class="text-outline">/</span>
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
                         {{ personName(week.weekend_closing_prayer_name) }}
                       </span>
                     </span>
                   </div>
                   <div class="flex flex-col gap-1">
-                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">Public Talk</span>
+                    <span class="text-label-md text-on-surface-variant">Public Talk</span>
                     <span>
                       @if (week.public_talk_speaker_name) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                          <i class="bi bi-mic text-slate-400 dark:text-slate-500"></i>{{ personName(week.public_talk_speaker_name) }}@if (week.speaker_congregation) { ({{ week.speaker_congregation }})}
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                          <span class="mi text-base text-on-surface-variant" aria-hidden="true">mic</span>{{ personName(week.public_talk_speaker_name) }}@if (week.speaker_congregation) { ({{ week.speaker_congregation }})}
                         </span>
                       } @else {
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 dark:border-amber-700 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                          <i class="bi bi-person-dash"></i>Unassigned
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-400 dark:border-amber-600 px-2.5 py-1 text-label-md text-amber-700 dark:text-amber-300">
+                          <span class="mi text-base" aria-hidden="true">person_remove</span>Unassigned
                         </span>
                       }
                     </span>
                     @if (week.public_talk_theme) {
-                      <span class="text-xs text-slate-500 dark:text-slate-400 italic truncate">"{{ week.public_talk_theme }}"</span>
+                      <span class="text-body-sm text-on-surface-variant italic truncate">"{{ week.public_talk_theme }}"</span>
                     }
                   </div>
                   <div class="flex flex-col gap-1">
-                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">Watchtower Study</span>
+                    <span class="text-label-md text-on-surface-variant">Watchtower Study</span>
                     <span class="flex flex-wrap items-center gap-1.5">
                       @if (week.wt_conductor_name) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                          <i class="bi bi-person text-slate-400 dark:text-slate-500"></i>{{ personName(week.wt_conductor_name) }}
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                          <span class="mi text-base text-on-surface-variant" aria-hidden="true">person</span>{{ personName(week.wt_conductor_name) }}
                         </span>
                       } @else {
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 dark:border-amber-700 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                          <i class="bi bi-person-dash"></i>Unassigned
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-400 dark:border-amber-600 px-2.5 py-1 text-label-md text-amber-700 dark:text-amber-300">
+                          <span class="mi text-base" aria-hidden="true">person_remove</span>Unassigned
                         </span>
                       }
                       @if (week.wt_reader_name) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-700/70 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
-                          <i class="bi bi-book text-slate-400 dark:text-slate-500"></i>Reader: {{ personName(week.wt_reader_name) }}
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-2.5 py-1 text-label-md text-on-surface">
+                          <span class="mi text-base text-on-surface-variant" aria-hidden="true">menu_book</span>Reader: {{ personName(week.wt_reader_name) }}
                         </span>
                       }
                     </span>
                     @if (week.wt_article_title) {
-                      <span class="text-xs text-slate-500 dark:text-slate-400 italic truncate">"{{ week.wt_article_title }}"</span>
+                      <span class="text-body-sm text-on-surface-variant italic truncate">"{{ week.wt_article_title }}"</span>
                     }
                   </div>
                 </div>
               }
             </div>
           } @else {
-            <div class="py-8 px-4 flex flex-col items-center text-center gap-2">
-              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700/70 text-slate-400 dark:text-slate-500">
-                <i class="bi bi-calendar-plus text-lg"></i>
-              </div>
-              <span class="text-sm text-slate-400 dark:text-slate-500 max-w-md">
+            <div class="py-8 px-4 flex flex-col items-center text-center gap-3">
+              <span class="mi text-5xl text-on-surface-variant" aria-hidden="true">calendar_add_on</span>
+              <span class="text-body-md text-on-surface-variant max-w-md">
                 @if (mode === 'midweek') {
-                  No program yet. Use <span class="font-medium text-slate-500 dark:text-slate-400">Import program</span> to prefill from the workbook, or <span class="font-medium text-slate-500 dark:text-slate-400">Add program</span> to enter it manually.
+                  No program yet. Use <span class="font-medium text-on-surface">Import program</span> to prefill from the workbook, or <span class="font-medium text-on-surface">Add program</span> to enter it manually.
                 } @else {
-                  No assignments yet. Use <span class="font-medium text-slate-500 dark:text-slate-400">Add program</span> to set up this weekend's meeting.
+                  No assignments yet. Use <span class="font-medium text-on-surface">Add program</span> to set up this weekend's meeting.
                 }
               </span>
             </div>
@@ -499,15 +497,13 @@
 
   <!-- Import progress -->
   @if (importModalOpen) {
-    <div class="ms-modal-backdrop" (click)="closeImportModal()">
+    <div animate.leave="m3-leave" class="ms-modal-backdrop" (click)="closeImportModal()">
       <div class="ms-modal-panel max-w-md" (click)="$event.stopPropagation()">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-            <i class="bi bi-cloud-download"></i>
-          </div>
+          <span class="mi text-2xl text-m3-primary" aria-hidden="true">cloud_download</span>
           <div class="min-w-0">
-            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">Importing Program</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">{{ importWeekLabel }} &bull; {{ importLanguageLabel }} workbook</p>
+            <h3 class="text-headline-sm text-on-surface">Importing Program</h3>
+            <p class="text-body-sm leading-tight text-on-surface-variant">{{ importWeekLabel }} &bull; {{ importLanguageLabel }} workbook</p>
           </div>
         </div>
 
@@ -515,51 +511,51 @@
           @for (step of importSteps; track step.label; let last = $last) {
             <li class="relative flex items-start gap-3">
               @if (!last) {
-                <span class="absolute left-[11px] top-6 -bottom-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>
+                <span class="absolute left-[11px] top-6 -bottom-4 w-px bg-outline-variant" aria-hidden="true"></span>
               }
               <span class="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
                 [class]="step.status === 'done'
-                  ? 'bg-emerald-500 text-white'
+                  ? 'bg-emerald-600 text-white'
                   : step.status === 'error'
-                    ? 'bg-red-500 text-white'
+                    ? 'bg-m3-error text-on-error'
                     : step.status === 'active'
-                      ? 'bg-primary-50 dark:bg-primary-900/40'
-                      : 'border-2 border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800'">
+                      ? 'bg-primary-container'
+                      : 'border-2 border-outline-variant bg-surface-container-high'">
                 @switch (step.status) {
                   @case ('done') {
-                    <i class="bi bi-check text-sm"></i>
+                    <span class="mi text-base" aria-hidden="true">check</span>
                   }
                   @case ('active') {
-                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary-500 border-t-transparent"></span>
+                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-m3-primary border-t-transparent"></span>
                   }
                   @case ('error') {
-                    <i class="bi bi-x text-sm"></i>
+                    <span class="mi text-base" aria-hidden="true">close</span>
                   }
                 }
               </span>
               <div class="min-w-0 pt-0.5">
-                <p class="text-sm font-medium"
+                <p class="text-title-sm"
                   [class]="step.status === 'pending'
-                    ? 'text-slate-400 dark:text-slate-500'
+                    ? 'text-on-surface-variant'
                     : step.status === 'active'
-                      ? 'text-primary-700 dark:text-primary-300'
-                      : 'text-slate-800 dark:text-slate-200'">
+                      ? 'text-m3-primary'
+                      : 'text-on-surface'">
                   {{ step.label }}
                 </p>
-                <p class="text-xs text-slate-400 dark:text-slate-500">{{ step.detail }}</p>
+                <p class="text-body-sm text-on-surface-variant">{{ step.detail }}</p>
               </div>
             </li>
           }
         </ol>
 
         @if (importError) {
-          <div class="mt-4 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-900/20 px-3.5 py-3">
-            <p class="text-sm font-medium text-red-700 dark:text-red-400">{{ importError }}</p>
-            <p class="mt-1 text-xs text-red-600/80 dark:text-red-400/80">You can still fill the program manually in the editor below.</p>
+          <div class="mt-4 rounded-m3-md bg-error-container px-4 py-3 text-on-error-container">
+            <p class="text-title-sm">{{ importError }}</p>
+            <p class="mt-1 text-body-sm">You can still fill the program manually in the editor below.</p>
           </div>
         } @else if (importSteps[importSteps.length - 1]?.status === 'done') {
-          <div class="mt-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-900/20 px-3.5 py-3">
-            <p class="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          <div class="mt-4 rounded-m3-md bg-emerald-100 px-4 py-3 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
+            <p class="text-title-sm">
               @if (importFromCache) {
                 Loaded from the saved copy. Assign publishers, then save.
               } @else {
@@ -569,7 +565,7 @@
           </div>
         }
 
-        <div class="mt-5 flex items-center justify-end">
+        <div class="mt-6 flex items-center justify-end gap-2">
           @if (importError) {
             <button type="button" (click)="closeImportModal()"
               class="ms-btn ms-btn-primary">
@@ -577,7 +573,7 @@
             </button>
           } @else {
             <button type="button" (click)="closeImportModal()"
-              class="ms-btn ms-btn-secondary">
+              class="ms-btn btn-text min-h-[2.5rem]">
               Hide
             </button>
           }
@@ -588,59 +584,54 @@
 
   <!-- Generate confirmation -->
   @if (generateRequest) {
-    <div class="ms-modal-backdrop" (click)="onCancelGenerate()">
+    <div animate.leave="m3-leave" class="ms-modal-backdrop" (click)="onCancelGenerate()">
       <div class="ms-modal-panel max-w-md" (click)="$event.stopPropagation()">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-            <i class="bi"
-              [class.bi-printer]="generateRequest !== 'png' && generateRequest !== 'pdf'"
-              [class.bi-file-earmark-image]="generateRequest === 'png'"
-              [class.bi-file-earmark-pdf]="generateRequest === 'pdf'"></i>
-          </div>
-          <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">{{ generateLabel(generateRequest) }}</h3>
+          <span class="mi text-2xl text-m3-primary" aria-hidden="true">{{ generateRequest === 'png' ? 'image' : generateRequest === 'pdf' ? 'picture_as_pdf' : 'print' }}</span>
+          <h3 class="text-headline-sm text-on-surface">{{ generateLabel(generateRequest) }}</h3>
         </div>
 
-        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        <p class="mt-4 text-body-md text-on-surface-variant">
           @if (generateRequest === 'slips') {
-            Generates student assignment slips for <span class="font-medium text-slate-800 dark:text-slate-200">{{ monthLabel }}</span> and opens the print dialog.
+            Generates student assignment slips for <span class="font-medium text-on-surface">{{ monthLabel }}</span> and opens the print dialog.
           } @else if (generateRequest === 'png') {
-            Renders letter-size schedule pages for <span class="font-medium text-slate-800 dark:text-slate-200">{{ monthLabel }}</span> and downloads them as PNG images.
+            Renders letter-size schedule pages for <span class="font-medium text-on-surface">{{ monthLabel }}</span> and downloads them as PNG images.
           } @else if (generateRequest === 'pdf') {
-            Renders letter-size schedule pages for <span class="font-medium text-slate-800 dark:text-slate-200">{{ monthLabel }}</span> and downloads them as a single PDF file. The output matches the PNG export exactly.
+            Renders letter-size schedule pages for <span class="font-medium text-on-surface">{{ monthLabel }}</span> and downloads them as a single PDF file. The output matches the PNG export exactly.
           } @else {
-            Renders letter-size schedule pages for <span class="font-medium text-slate-800 dark:text-slate-200">{{ monthLabel }}</span> and opens the print dialog. The output matches the PNG export exactly.
+            Renders letter-size schedule pages for <span class="font-medium text-on-surface">{{ monthLabel }}</span> and opens the print dialog. The output matches the PNG export exactly.
           }
         </p>
 
-        <dl class="mt-4 divide-y divide-slate-100 dark:divide-slate-700 rounded-xl border border-slate-200 dark:border-slate-700 text-sm overflow-hidden">
-          <div class="flex items-center justify-between px-3.5 py-2.5">
-            <dt class="text-slate-500 dark:text-slate-400">Meeting</dt>
-            <dd class="font-medium text-slate-800 dark:text-slate-200">{{ mode === 'midweek' ? 'Midweek' : 'Weekend' }}</dd>
+        <dl class="mt-4 divide-y divide-outline-variant rounded-m3-md border border-outline-variant text-body-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-3">
+            <dt class="text-on-surface-variant">Meeting</dt>
+            <dd class="font-medium text-on-surface">{{ mode === 'midweek' ? 'Midweek' : 'Weekend' }}</dd>
           </div>
-          <div class="flex items-center justify-between px-3.5 py-2.5">
-            <dt class="text-slate-500 dark:text-slate-400">Weeks with programs</dt>
-            <dd class="font-medium tabular-nums text-slate-800 dark:text-slate-200">{{ generateSummary.weeks }} of {{ generateSummary.mondays }}</dd>
+          <div class="flex items-center justify-between px-4 py-3">
+            <dt class="text-on-surface-variant">Weeks with programs</dt>
+            <dd class="font-medium tabular-nums text-on-surface">{{ generateSummary.weeks }} of {{ generateSummary.mondays }}</dd>
           </div>
           @if (generateRequest === 'slips') {
-            <div class="flex items-center justify-between px-3.5 py-2.5">
-              <dt class="text-slate-500 dark:text-slate-400">Assignment slips</dt>
-              <dd class="font-medium tabular-nums text-slate-800 dark:text-slate-200">{{ generateSummary.slips }}</dd>
+            <div class="flex items-center justify-between px-4 py-3">
+              <dt class="text-on-surface-variant">Assignment slips</dt>
+              <dd class="font-medium tabular-nums text-on-surface">{{ generateSummary.slips }}</dd>
             </div>
           }
         </dl>
 
         @if (generateRequest !== 'slips' && generateSummary.unassigned > 0) {
-          <div class="mt-3 flex items-start gap-2.5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-900/20 px-3.5 py-3">
-            <i class="bi bi-exclamation-triangle-fill text-amber-500 mt-0.5"></i>
-            <p class="text-sm text-amber-800 dark:text-amber-300">
+          <div class="mt-3 flex items-start gap-2.5 rounded-m3-md bg-amber-100 px-4 py-3 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+            <span class="mi mi-fill" aria-hidden="true">warning</span>
+            <p class="text-body-md">
               {{ generateSummary.unassigned }} assignment{{ generateSummary.unassigned === 1 ? ' is' : 's are' }} still open and will appear blank on the schedule.
             </p>
           </div>
         }
 
-        <div class="mt-5 flex items-center justify-end gap-2">
+        <div class="mt-6 flex items-center justify-end gap-2">
           <button type="button" (click)="onCancelGenerate()" [disabled]="generating"
-            class="ms-btn ms-btn-secondary">
+            class="ms-btn btn-text min-h-[2.5rem]">
             Cancel
           </button>
           <button type="button" (click)="onConfirmGenerate()" [disabled]="generating"
@@ -659,35 +650,33 @@
 
   <!-- Schedule preview -->
   @if (previewPages) {
-    <div class="ms-modal-backdrop" (click)="onClosePreview()">
-      <div class="ms-modal-panel max-w-6xl max-h-[95vh] flex flex-col" (click)="$event.stopPropagation()">
+    <div animate.leave="m3-leave" class="ms-modal-backdrop items-end px-0 sm:items-center sm:px-4" (click)="onClosePreview()">
+      <div class="ms-modal-panel m3-sheet max-w-6xl max-h-[95vh] flex flex-col" (click)="$event.stopPropagation()">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-            <i class="bi bi-eye"></i>
-          </div>
+          <span class="mi text-2xl text-m3-primary" aria-hidden="true">visibility</span>
           <div class="min-w-0 flex-1">
-            <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">Schedule Preview</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
+            <h3 class="text-headline-sm text-on-surface">Schedule Preview</h3>
+            <p class="text-body-sm text-on-surface-variant">
               {{ monthLabel }} &middot; {{ previewPages.length }} page{{ previewPages.length === 1 ? '' : 's' }} &middot; matches the PNG and PDF output exactly
             </p>
           </div>
           <button type="button" (click)="onClosePreview()" [disabled]="generating"
-            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:text-slate-300 dark:hover:bg-slate-700 transition-colors"
+            class="icon-btn shrink-0"
             aria-label="Close preview">
-            <i class="bi bi-x-lg"></i>
+            <span class="mi" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <div class="mt-4 flex-1 min-h-0 overflow-y-auto space-y-4 rounded-xl bg-slate-100 dark:bg-slate-900/60 p-4">
+        <div class="mt-4 flex-1 min-h-0 overflow-y-auto space-y-4 rounded-m3-md bg-surface-container-low p-4">
           @for (page of previewPages; track $index) {
             <img [src]="page" alt="Schedule page {{ $index + 1 }}"
-              class="w-full rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm bg-white" />
+              class="w-full rounded-m3-sm border border-outline-variant bg-white" />
           }
         </div>
 
-        <div class="mt-5 flex flex-wrap items-center justify-end gap-2">
+        <div class="mt-6 flex flex-wrap items-center justify-end gap-2">
           <button type="button" (click)="onClosePreview()" [disabled]="generating"
-            class="ms-btn ms-btn-secondary">
+            class="ms-btn btn-text min-h-[2.5rem]">
             Close
           </button>
           <button type="button" (click)="onExportFromPreview('png')" [disabled]="generating"
@@ -696,7 +685,7 @@
               <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
               Saving...
             } @else {
-              <i class="bi bi-file-earmark-image"></i>
+              <span class="mi text-lg" aria-hidden="true">image</span>
               Save as PNG
             }
           </button>
@@ -706,7 +695,7 @@
               <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
               Saving...
             } @else {
-              <i class="bi bi-file-earmark-pdf"></i>
+              <span class="mi text-lg" aria-hidden="true">picture_as_pdf</span>
               Save as PDF
             }
           </button>
@@ -716,7 +705,7 @@
               <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"></span>
               Preparing...
             } @else {
-              <i class="bi bi-printer"></i>
+              <span class="mi text-lg" aria-hidden="true">print</span>
               Print
             }
           </button>
@@ -727,43 +716,41 @@
 
   <!-- Import usage -->
   @if (usageModalOpen) {
-    <div class="ms-modal-backdrop" (click)="closeUsageModal()">
-      <div class="ms-modal-panel max-w-lg" (click)="$event.stopPropagation()">
+    <div animate.leave="m3-leave" class="ms-modal-backdrop items-end px-0 sm:items-center sm:px-4" (click)="closeUsageModal()">
+      <div class="ms-modal-panel m3-sheet max-w-lg" (click)="$event.stopPropagation()">
         <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400">
-              <i class="bi bi-activity"></i>
-            </div>
+          <div class="flex items-start gap-3">
+            <span class="mi mt-1 text-2xl text-m3-primary" aria-hidden="true">monitoring</span>
             <div>
-              <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">Program Import Usage</h3>
-              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <h3 class="text-headline-sm text-on-surface">Program Import Usage</h3>
+              <p class="mt-1 text-body-sm text-on-surface-variant">
                 Each import is one Edge Function call plus a few page reads on wol.jw.org.
               </p>
             </div>
           </div>
           <button type="button" (click)="closeUsageModal()" aria-label="Close"
-            class="ms-btn ms-btn-ghost h-8 w-8">
-            <i class="bi bi-x-lg"></i>
+            class="icon-btn shrink-0">
+            <span class="mi" aria-hidden="true">close</span>
           </button>
         </div>
 
         @if (importUsage) {
-          <div class="mt-4 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <table class="w-full text-sm">
+          <div class="mt-4 rounded-m3-md border border-outline-variant overflow-hidden">
+            <table class="m3-table">
               <thead>
-                <tr class="bg-slate-50 dark:bg-slate-700/40 border-b border-slate-200 dark:border-slate-700">
-                  <th class="text-left px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Month</th>
-                  <th class="text-right px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Imports</th>
-                  <th class="text-right px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Failed</th>
+                <tr class="bg-surface-container-low">
+                  <th class="text-left">Month</th>
+                  <th class="text-right">Imports</th>
+                  <th class="text-right">Failed</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+              <tbody>
                 @for (month of importUsage.months; track month.label) {
-                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
-                    <td class="px-3 py-2 text-slate-700 dark:text-slate-300">{{ month.label }}</td>
-                    <td class="px-3 py-2 text-right font-medium tabular-nums text-slate-900 dark:text-slate-100">{{ month.total }}</td>
-                    <td class="px-3 py-2 text-right tabular-nums" [class.text-red-600]="month.errors > 0" [class.dark:text-red-400]="month.errors > 0"
-                      [class.text-slate-400]="month.errors === 0" [class.dark:text-slate-500]="month.errors === 0">
+                  <tr>
+                    <td>{{ month.label }}</td>
+                    <td class="text-right font-medium tabular-nums">{{ month.total }}</td>
+                    <td class="text-right tabular-nums" [class.text-m3-error]="month.errors > 0"
+                      [class.text-on-surface-variant]="month.errors === 0">
                       {{ month.errors }}
                     </td>
                   </tr>
@@ -773,14 +760,14 @@
           </div>
 
           @if (importUsage.recent.length > 0) {
-            <p class="mt-4 mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Recent imports</p>
-            <div class="max-h-36 overflow-y-auto space-y-1">
+            <p class="mt-4 mb-2 text-label-md text-on-surface-variant">Recent imports</p>
+            <div class="max-h-36 overflow-y-auto space-y-1.5">
               @for (log of importUsage.recent; track log.created_at) {
-                <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <p class="text-body-sm text-on-surface-variant flex items-center gap-1.5">
                   @if (log.status === 'success') {
-                    <i class="bi bi-check-circle-fill text-emerald-500"></i>
+                    <span class="mi mi-fill text-base text-emerald-600 dark:text-emerald-400" aria-hidden="true">check_circle</span>
                   } @else {
-                    <i class="bi bi-x-circle-fill text-red-500" [title]="log.detail || ''"></i>
+                    <span class="mi mi-fill text-base text-m3-error" aria-hidden="true" [title]="log.detail || ''">cancel</span>
                   }
                   {{ formatLogTime(log.created_at) }}
                   @if (log.year && log.week) { &bull; {{ log.year }} week {{ log.week }} }
@@ -789,10 +776,10 @@
             </div>
           }
         } @else {
-          <p class="mt-4 text-sm text-slate-400 dark:text-slate-500">No usage data yet. Counts appear after the next import.</p>
+          <p class="mt-4 text-body-md text-on-surface-variant">No usage data yet. Counts appear after the next import.</p>
         }
 
-        <p class="mt-4 text-xs text-slate-400 dark:text-slate-500">
+        <p class="mt-4 text-body-sm text-on-surface-variant">
           Counters reset each calendar month. For scale: the Supabase free tier allows 500,000 function calls per month, so typical usage of a few imports per month is a rounding error.
         </p>
       </div>
@@ -801,21 +788,19 @@
 
   <!-- Delete confirmation -->
   @if (pendingDelete) {
-    <div class="ms-modal-backdrop" (click)="deletingId ? null : onCancelDelete()">
+    <div animate.leave="m3-leave" class="ms-modal-backdrop" (click)="deletingId ? null : onCancelDelete()">
       <div class="ms-modal-panel max-w-md" (click)="$event.stopPropagation()">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400">
-            <i class="bi bi-trash"></i>
-          </div>
-          <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">Delete Meeting Week?</h3>
+          <span class="mi text-2xl text-m3-error" aria-hidden="true">delete</span>
+          <h3 class="text-headline-sm text-on-surface">Delete Meeting Week?</h3>
         </div>
-        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        <p class="mt-4 text-body-md text-on-surface-variant">
           This permanently removes the program and all assignments for
-          <span class="font-medium text-slate-800 dark:text-slate-200">{{ formatWeekLabel(pendingDelete.week_of) }}</span>.
+          <span class="font-medium text-on-surface">{{ formatWeekLabel(pendingDelete.week_of) }}</span>.
         </p>
-        <div class="mt-5 flex items-center justify-end gap-2">
+        <div class="mt-6 flex items-center justify-end gap-2">
           <button type="button" (click)="onCancelDelete()" [disabled]="!!deletingId"
-            class="ms-btn ms-btn-secondary">
+            class="ms-btn btn-text min-h-[2.5rem]">
             Cancel
           </button>
           <button type="button" (click)="onDeleteWeek()" [disabled]="!!deletingId"

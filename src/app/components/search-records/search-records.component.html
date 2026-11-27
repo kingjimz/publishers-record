@@ -1,51 +1,42 @@
-<div class="px-4 py-6 sm:px-6 md:p-8 max-w-5xl mx-auto min-w-0">
+<div class="m3-page max-w-5xl min-w-0">
 
   <!-- Back to dashboard: only when arriving from a dashboard card filter -->
   @if (fromDashboardFilter) {
     <div class="mb-4">
       <a routerLink="/publishers-record/dashboard"
-        class="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
+        class="inline-flex items-center gap-1.5 text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-200 ease-m3">
+        <span class="mi text-base" aria-hidden="true">arrow_back</span>
         Back to Dashboard
       </a>
     </div>
   }
 
   <!-- Search bar: always visible, centered when no results -->
-  <div [class]="hasSearched && filteredRecords.length ? 'mb-6' : 'pt-8 pb-4'">
-    <div [class]="hasSearched && filteredRecords.length ? '' : 'text-center mb-8'">
-      <h1 class="text-3xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight"
-        [class.mb-2]="!(hasSearched && filteredRecords.length)"
-        [class.mb-1]="hasSearched && filteredRecords.length">
+  <div class="mb-5">
+    <div class="mb-4">
+      <h1 class="m3-page-title mb-1">
         {{ listTitle }}
       </h1>
       @if (!(hasSearched && filteredRecords.length)) {
-        <p class="text-slate-500 dark:text-slate-400 text-sm">{{ listSubtitle }}</p>
+        <p class="text-body-md text-on-surface-variant">{{ listSubtitle }}</p>
       }
     </div>
 
-    <form (ngSubmit)="onSearch()" class="w-full" [class.max-w-xl]="!(hasSearched && filteredRecords.length)" [class.mx-auto]="!(hasSearched && filteredRecords.length)">
+    <form (ngSubmit)="onSearch()" class="w-full">
       <div class="relative">
-        <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 dark:text-slate-500 pointer-events-none"
-          fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+        <span class="mi absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
         <input type="text"
-          class="w-full pl-11 pr-36 py-3.5 border border-slate-200 bg-white text-slate-900 rounded-full shadow-soft focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-all text-base dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400 dark:shadow-none"
+          class="ms-field h-14 rounded-full border-transparent bg-surface-container-high pl-12 pr-36 text-base hover:border-transparent"
           [(ngModel)]="query" name="query" placeholder="Search publisher name..." autofocus />
         @if (query) {
           <button type="button" (click)="onClear()"
-            class="absolute right-[6.25rem] top-1/2 -translate-y-1/2 p-1 rounded-full text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
+            class="icon-btn h-8 w-8 absolute right-[6.25rem] top-1/2 -translate-y-1/2"
             aria-label="Clear search">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <span class="mi text-base" aria-hidden="true">close</span>
           </button>
         }
         <button type="submit"
-          class="absolute right-1.5 top-1/2 -translate-y-1/2 btn btn-primary px-5 py-2 rounded-full text-sm font-medium"
+          class="absolute right-1.5 top-1/2 -translate-y-1/2 btn btn-primary px-5"
           [disabled]="loading || !query.trim()">
           {{ loading ? 'Searching...' : 'Search' }}
         </button>
@@ -54,14 +45,14 @@
   </div>
 
   <!-- Result count -->
-  <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-4">
     <div class="min-w-0">
       @if (hasSearched) {
-        <p class="text-sm text-slate-500 dark:text-slate-400">
+        <p class="text-body-md text-on-surface-variant">
           {{ filteredRecords.length }} record{{ filteredRecords.length === 1 ? '' : 's' }} found across all service years
         </p>
       } @else {
-        <p class="text-sm text-slate-500 dark:text-slate-400">
+        <p class="text-body-md text-on-surface-variant">
           {{ recordsForListBeforeGroupFilter.length }} publishers in {{ supabase.serviceYearLabel() }}
         </p>
       }
@@ -70,46 +61,54 @@
 
   @if (hasSearched) {
     @if (loading) {
-      <p class="text-gray-500 dark:text-slate-400 text-sm text-center py-4">Searching...</p>
+      <p class="text-body-md text-on-surface-variant text-center py-4">Searching...</p>
     } @else if (filteredRecords.length === 0) {
-      <p class="text-gray-400 dark:text-slate-500 text-sm py-4 text-center">No publishers found matching "{{ query }}" in any service year.</p>
+      <div class="flex flex-col items-center text-center py-8">
+        <span class="mi text-5xl text-on-surface-variant mb-3" aria-hidden="true">search_off</span>
+        <p class="text-body-md text-on-surface-variant">No publishers found matching "{{ query }}" in any service year.</p>
+      </div>
     }
   }
 
   @if (yearLoading) {
-    <p class="text-gray-500 dark:text-slate-400 text-sm text-center py-8">Loading publishers...</p>
+    <p class="text-body-md text-on-surface-variant text-center py-8">Loading publishers...</p>
   } @else if (!hasSearched && yearRecords.length === 0) {
-    <p class="text-gray-400 dark:text-slate-500 text-sm py-8 text-center">No publishers found for {{ supabase.serviceYearLabel() }}.</p>
+    <div class="flex flex-col items-center text-center py-8">
+      <span class="mi text-5xl text-on-surface-variant mb-3" aria-hidden="true">group_off</span>
+      <p class="text-body-md text-on-surface-variant">No publishers found for {{ supabase.serviceYearLabel() }}.</p>
+    </div>
   } @else if (hasSearched && filteredRecords.length === 0) {
     <!-- No search matches across any year; empty state shown above. -->
   } @else {
     @if (!hasSearched) {
-      <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 pb-2 mb-3">
+      <h2 class="text-title-sm text-on-surface border-b border-outline-variant pb-2 mb-3">
         Service year {{ supabase.serviceYearLabel() }}
-        <span class="font-normal text-slate-500 dark:text-slate-400"> · Sep {{ supabase.serviceYear() }} – Aug {{ supabase.serviceYear() + 1 }}</span>
+        <span class="font-normal text-on-surface-variant"> · Sep {{ supabase.serviceYear() }} – Aug {{ supabase.serviceYear() + 1 }}</span>
       </h2>
     }
 
     @if (!hasSearched && availableGroups.length > 1) {
       <div class="flex flex-wrap gap-2 mb-3">
         <button type="button"
-          class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
-          [class.bg-primary-600]="selectedGroup === ''"
-          [class.text-white]="selectedGroup === ''"
-          [class.bg-slate-100]="selectedGroup !== ''"
-          [class.text-slate-700]="selectedGroup !== ''"
-          [class.hover:bg-slate-200]="selectedGroup !== ''"
+          class="inline-flex items-center h-8 px-3 rounded-m3-sm border text-label-lg transition-colors duration-200 ease-m3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary"
+          [class.bg-secondary-container]="selectedGroup === ''"
+          [class.text-on-secondary-container]="selectedGroup === ''"
+          [class.border-transparent]="selectedGroup === ''"
+          [class.border-outline]="selectedGroup !== ''"
+          [class.text-on-surface-variant]="selectedGroup !== ''"
+          [class.hover:bg-surface-container-high]="selectedGroup !== ''"
           (click)="selectedGroup = ''">
           All
         </button>
         @for (group of availableGroups; track group) {
           <button type="button"
-            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
-            [class.bg-primary-600]="selectedGroup === group"
-            [class.text-white]="selectedGroup === group"
-            [class.bg-slate-100]="selectedGroup !== group"
-            [class.text-slate-700]="selectedGroup !== group"
-            [class.hover:bg-slate-200]="selectedGroup !== group"
+            class="inline-flex items-center h-8 px-3 rounded-m3-sm border text-label-lg transition-colors duration-200 ease-m3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary"
+            [class.bg-secondary-container]="selectedGroup === group"
+            [class.text-on-secondary-container]="selectedGroup === group"
+            [class.border-transparent]="selectedGroup === group"
+            [class.border-outline]="selectedGroup !== group"
+            [class.text-on-surface-variant]="selectedGroup !== group"
+            [class.hover:bg-surface-container-high]="selectedGroup !== group"
             (click)="selectedGroup = group">
             {{ group }}
           </button>
@@ -117,224 +116,204 @@
       </div>
     }
 
-    <div class="space-y-3">
+    <div class="space-y-2">
       @for (item of publisherListItems; track recordRowKey(item.record); let idx = $index) {
         <div class="space-y-2">
           @if (item.groupHeading) {
-            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide px-1">{{ item.groupHeading }}</p>
+            <p class="px-1 pt-3 text-title-sm text-m3-primary">{{ item.groupHeading }}</p>
           }
-        <div class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 shadow-soft dark:shadow-none overflow-hidden">
+        <div class="m3-card overflow-hidden">
           <!-- Summary row: name (left, expands) | delete + chevron (right, delete left of toggle) -->
-          <div class="flex items-center gap-2 sm:gap-3 px-5 py-4 hover:bg-gray-50/50 dark:hover:bg-slate-700/50 transition-colors">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0 px-4 py-2 transition-colors duration-200 ease-m3 hover:bg-on-surface/5 sm:flex-nowrap sm:gap-x-3 sm:px-5">
             <button type="button"
-              class="flex-1 min-w-0 text-left rounded-lg py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2"
+              class="min-w-0 flex-1 basis-full rounded-m3-sm py-1.5 text-left outline-none sm:basis-0 focus-visible:ring-2 focus-visible:ring-m3-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest"
               (click)="toggleExpand(item.record)">
               <div class="min-w-0">
-                <div class="mt-1 flex flex-wrap items-center gap-2">
-                  <span class="font-medium text-gray-900 dark:text-slate-100">{{ idx + 1 }}. {{ item.record.publisher_name }}</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-title-md text-on-surface">{{ idx + 1 }}. {{ item.record.publisher_name }}</span>
                   @if (item.record.inactive) {
-                    <span class="inline-flex items-center rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2 py-0.5 text-xs">Inactive</span>
+                    <span class="inline-flex items-center rounded-full bg-surface-container-highest text-on-surface-variant px-2.5 py-0.5 text-label-md">Inactive</span>
                   }
                   @if (item.record.unbaptized_publisher) {
-                    <span class="inline-flex items-center rounded-full bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 text-xs">Unbaptized</span>
+                    <span class="inline-flex items-center rounded-full bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-200 px-2.5 py-0.5 text-label-md">Unbaptized</span>
                   }
                   @if (item.record.regular_pioneer) {
-                    <span class="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 text-xs">RP</span>
+                    <span class="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 px-2.5 py-0.5 text-label-md">RP</span>
                   }
                   @if (item.record.elder) {
-                    <span class="inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 text-xs">Elder</span>
+                    <span class="inline-flex items-center rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200 px-2.5 py-0.5 text-label-md">Elder</span>
                   }
                   @if (item.record.ministerial_servant) {
-                    <span class="inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 text-xs">MS</span>
+                    <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 text-label-md">MS</span>
                   }
                   @if (item.record.special_pioneer) {
-                    <span class="inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-xs">SP</span>
+                    <span class="inline-flex items-center rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 px-2.5 py-0.5 text-label-md">SP</span>
                   }
                   @if (item.record.field_missionary) {
-                    <span class="inline-flex items-center rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 px-2 py-0.5 text-xs">FM</span>
+                    <span class="inline-flex items-center rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 text-label-md">FM</span>
                   }
                 </div>
               </div>
             </button>
-            <div class="shrink-0 flex items-center gap-0.5" (click)="$event.stopPropagation()">
+            <div class="-mr-2 ml-auto flex shrink-0 items-center gap-0.5" (click)="$event.stopPropagation()">
               <button type="button"
-                class="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                class="icon-btn"
                 (click)="printRecord(item.record, $event)"
                 title="Print official publisher record"
                 aria-label="Print official publisher record">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
+                <span class="mi" aria-hidden="true">print</span>
               </button>
               <button type="button"
-                class="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                class="icon-btn"
                 (click)="exportRecordHtml(item.record, $event)"
                 title="Export as HTML (same layout as print)"
                 aria-label="Export publisher record as HTML">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
+                <span class="mi" aria-hidden="true">download</span>
               </button>
               <button type="button"
-                class="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-teal-600 hover:bg-teal-50 transition-colors"
+                class="icon-btn"
                 (click)="openPioneeringHistoryModal(item.record, $event)"
                 title="Pioneering history"
                 aria-label="Pioneering history">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a3 3 0 11-6 0 3 3 0 016 0zm5 13a8 8 0 10-16 0h16z" />
-                </svg>
+                <span class="mi" aria-hidden="true">history</span>
               </button>
               <button type="button"
-                class="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                class="icon-btn hover:text-m3-primary hover:bg-m3-primary/10"
                 (click)="openReportModal(item.record, $event)"
                 title="Add or edit monthly report"
                 aria-label="Add or edit monthly report">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                </svg>
+                <span class="mi" aria-hidden="true">post_add</span>
               </button>
               @if (confirmingDelete === item.record.id) {
                 <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 max-w-[11rem] sm:max-w-none">
-                  <span class="text-xs text-red-600 font-medium">Delete?</span>
+                  <span class="text-label-md text-m3-error">Delete?</span>
                   <button type="button"
-                    class="px-2.5 py-1 rounded text-xs font-medium text-white bg-red-600 hover:bg-red-700 transition-colors"
+                    class="btn min-h-[2rem] px-3 bg-m3-error text-on-error hover:brightness-110 disabled:opacity-40 disabled:pointer-events-none"
                     [disabled]="deleting"
                     (click)="onDeleteRecord(item.record)">{{ deleting ? 'Deleting...' : 'Yes' }}</button>
                   <button type="button"
-                    class="px-2.5 py-1 rounded text-xs font-medium text-gray-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors"
+                    class="btn btn-outline-secondary min-h-[2rem] px-3"
                     (click)="onCancelDelete()">No</button>
                 </div>
               } @else {
                 <button type="button"
-                  class="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-red-500 hover:bg-red-50 transition-colors"
+                  class="icon-btn hover:text-m3-error hover:bg-m3-error/10"
                   (click)="onConfirmDelete(item.record)"
                   aria-label="Delete publisher record">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
+                  <span class="mi" aria-hidden="true">delete</span>
                 </button>
               }
               <button type="button"
-                class="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2"
+                class="icon-btn"
                 (click)="toggleExpand(item.record)"
                 [attr.aria-expanded]="expandedPublisher === recordRowKey(item.record)"
                 aria-label="Show or hide record details">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform"
+                <span class="mi transition-transform duration-200 ease-m3"
                   [class.rotate-180]="expandedPublisher === recordRowKey(item.record)"
-                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+                  aria-hidden="true">expand_more</span>
               </button>
             </div>
           </div>
 
           <!-- Expanded detail -->
           @if (expandedPublisher === recordRowKey(item.record)) {
-            <div class="border-t border-gray-200 dark:border-slate-700 px-5 py-4">
-              <div class="rounded-lg border border-primary-200/80 dark:border-primary-800/50 bg-primary-50/40 dark:bg-primary-900/20 px-4 py-3 mb-4">
+            <div class="m3-reveal border-t border-outline-variant px-4 py-4 sm:px-5">
+              <div class="rounded-m3-md bg-primary-container/50 px-4 py-3 mb-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <p class="text-xs font-semibold text-primary-800 dark:text-primary-300 uppercase tracking-wide">Service year summary</p>
+                  <p class="text-label-lg text-on-primary-container">Service year summary</p>
                   @if (openRouterConfigured) {
                     <button type="button"
-                      class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-primary-300/60 bg-white dark:bg-slate-700 text-primary-900 dark:text-primary-200 hover:bg-primary-50/80 dark:hover:bg-slate-700/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      class="btn btn-outline-primary min-h-[2rem] px-4 shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                       [disabled]="aiSummaryLoading(item.record)"
                       (click)="generateAiSummary(item.record, $event)">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                          d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.847a4.5 4.5 0 003.09 3.09L15.75 12l-2.847.813a4.5 4.5 0 00-3.09 3.09zM18.259 7.714L18 9.75l-.259-2.035a2.25 2.25 0 00-1.534-1.534L14.25 6l2.036-.259a2.25 2.25 0 001.535-1.534L18 2.25l.259 2.036a2.25 2.25 0 001.534 1.534L21.75 6l-2.035.259a2.25 2.25 0 00-1.534 1.534zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423L16.5 15.75l.394 1.183a2.25 2.25 0 001.423 1.423L19.5 18.75l-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
-                      </svg>
+                      <span class="mi text-base" aria-hidden="true">auto_awesome</span>
                       <span>{{ aiSummaryLoading(item.record) ? 'Working…' : 'Summarize with AI' }}</span>
                     </button>
                   }
                 </div>
                 @if (!openRouterConfigured) {
-                  <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Put <span class="font-mono text-slate-800 dark:text-slate-200">OPENROUTER_API_KEY</span> in the project root <span class="font-mono text-slate-800 dark:text-slate-200">.env</span> for local
-                    <span class="font-mono text-slate-800 dark:text-slate-200">yarn start</span> / <span class="font-mono text-slate-800 dark:text-slate-200">yarn build</span>, or set the same name under your host&rsquo;s
-                    <strong>build</strong> environment variables (e.g. Netlify) and redeploy. Optional: <span class="font-mono text-slate-800 dark:text-slate-200">OPENROUTER_MODEL</span> (defaults to <span class="font-mono text-slate-800 dark:text-slate-200">openrouter/free</span>).
+                  <p class="text-body-sm text-on-surface-variant leading-relaxed">
+                    Put <span class="font-mono text-on-surface">OPENROUTER_API_KEY</span> in the project root <span class="font-mono text-on-surface">.env</span> for local
+                    <span class="font-mono text-on-surface">yarn start</span> / <span class="font-mono text-on-surface">yarn build</span>, or set the same name under your host&rsquo;s
+                    <strong>build</strong> environment variables (e.g. Netlify) and redeploy. Optional: <span class="font-mono text-on-surface">OPENROUTER_MODEL</span> (defaults to <span class="font-mono text-on-surface">openrouter/free</span>).
                   </p>
                 }
                 @if (openRouterConfigured && aiSummaryError(item.record)) {
-                  <p class="text-xs text-red-700 mt-2">{{ aiSummaryError(item.record) }}</p>
+                  <p class="text-body-sm text-m3-error mt-2">{{ aiSummaryError(item.record) }}</p>
                 }
                 @if (openRouterConfigured && aiSummaryLoading(item.record) && !aiSummaryText(item.record)) {
-                  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed mt-1">Generating summary…</p>
+                  <p class="text-body-md text-on-surface leading-relaxed mt-1">Generating summary…</p>
                 }
                 @if (openRouterConfigured && aiSummaryText(item.record)) {
-                  <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed mt-1 whitespace-pre-line">{{ aiSummaryText(item.record) }}</p>
+                  <p class="text-body-md text-on-surface leading-relaxed mt-1 whitespace-pre-line">{{ aiSummaryText(item.record) }}</p>
                 } @else if (openRouterConfigured && !aiSummaryLoading(item.record) && !aiSummaryError(item.record)) {
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Click &ldquo;Summarize with AI&rdquo; when you want a summary.</p>
+                  <p class="text-body-sm text-on-surface-variant mt-1">Click &ldquo;Summarize with AI&rdquo; when you want a summary.</p>
                 }
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm mb-4">
                 <div class="flex flex-col min-w-0">
-                  <span class="text-gray-500 dark:text-slate-400 shrink-0">Gender:</span>
-                  <span class="font-medium text-gray-900 dark:text-slate-100 capitalize min-w-0">{{ item.record.gender ?? '' }}</span>
+                  <span class="text-label-md text-on-surface-variant shrink-0">Gender:</span>
+                  <span class="text-title-sm text-on-surface capitalize min-w-0">{{ item.record.gender ?? '' }}</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="text-gray-500 dark:text-slate-400 shrink-0">Date of Birth:</span>
-                  <span class="font-medium text-gray-900 dark:text-slate-100 min-w-0">{{ formatHumanDate(item.record.date_of_birth) }}</span>
+                  <span class="text-label-md text-on-surface-variant shrink-0">Date of Birth:</span>
+                  <span class="text-title-sm text-on-surface min-w-0">{{ formatHumanDate(item.record.date_of_birth) }}</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="text-gray-500 dark:text-slate-400 shrink-0">Date of Baptism:</span>
-                  <span class="font-medium text-gray-900 dark:text-slate-100 min-w-0">{{ formatHumanDate(item.record.date_of_baptism) }}</span>
+                  <span class="text-label-md text-on-surface-variant shrink-0">Date of Baptism:</span>
+                  <span class="text-title-sm text-on-surface min-w-0">{{ formatHumanDate(item.record.date_of_baptism) }}</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="text-gray-500 dark:text-slate-400 shrink-0">Hope:</span>
-                  <span class="font-medium text-gray-900 dark:text-slate-100 min-w-0">{{ item.record.anointed ? 'Anointed' : item.record.other_sheep ? 'Other sheep' : '' }}</span>
+                  <span class="text-label-md text-on-surface-variant shrink-0">Hope:</span>
+                  <span class="text-title-sm text-on-surface min-w-0">{{ item.record.anointed ? 'Anointed' : item.record.other_sheep ? 'Other sheep' : '' }}</span>
                 </div>
               </div>
 
-              <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700">
+              <div class="overflow-x-auto rounded-m3-md border border-outline-variant">
                 <table class="w-full min-w-[600px]">
                   <thead>
-                    <tr class="bg-gray-50 dark:bg-slate-700/50">
-                      <th class="text-left py-2 px-3 text-xs font-medium text-gray-600 dark:text-slate-400">Month</th>
-                      <th class="text-center py-2 px-3 text-xs font-medium text-gray-600 dark:text-slate-400">Ministry</th>
-                      <th class="text-center py-2 px-3 text-xs font-medium text-gray-600 dark:text-slate-400">Bible Studies</th>
-                      <th class="text-center py-2 px-3 text-xs font-medium text-gray-600 dark:text-slate-400">Aux. Pioneer</th>
-                      <th class="text-center py-2 px-3 text-xs font-medium text-gray-600 dark:text-slate-400">Hours</th>
-                      <th class="text-left py-2 px-3 text-xs font-medium text-gray-600 dark:text-slate-400">Remarks</th>
+                    <tr class="bg-surface-container-low">
+                      <th class="text-left py-2 px-3 text-label-md text-on-surface-variant">Month</th>
+                      <th class="text-center py-2 px-3 text-label-md text-on-surface-variant">Ministry</th>
+                      <th class="text-center py-2 px-3 text-label-md text-on-surface-variant">Bible Studies</th>
+                      <th class="text-center py-2 px-3 text-label-md text-on-surface-variant">Aux. Pioneer</th>
+                      <th class="text-center py-2 px-3 text-label-md text-on-surface-variant">Hours</th>
+                      <th class="text-left py-2 px-3 text-label-md text-on-surface-variant">Remarks</th>
                     </tr>
                   </thead>
                   <tbody>
                     @for (m of item.record.months; track m.month) {
-                      <tr class="border-t border-gray-100 dark:border-slate-700">
-                        <td class="py-1.5 px-3 text-sm text-gray-900 dark:text-slate-100">{{ m.month }}</td>
-                        <td class="text-center py-1.5 px-3 text-sm text-gray-900 dark:text-slate-100">
+                      <tr class="border-t border-outline-variant/60 hover:bg-on-surface/5 transition-colors duration-150">
+                        <td class="py-1.5 px-3 text-body-md text-on-surface">{{ m.month }}</td>
+                        <td class="text-center py-1.5 px-3 text-body-md text-on-surface">
                           @if (m.sharedInMinistry) {
-                            <span class="inline-flex items-center justify-center text-emerald-600" aria-label="Yes" title="Yes">
-                              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                              </svg>
+                            <span class="inline-flex items-center justify-center text-emerald-600 dark:text-emerald-400" aria-label="Yes" title="Yes">
+                              <span class="mi text-base" aria-hidden="true">check</span>
                             </span>
                           } @else {
-                            <span class="text-gray-900 dark:text-slate-100"></span>
+                            <span class="text-on-surface"></span>
                           }
                         </td>
-                        <td class="text-center py-1.5 px-3 text-sm text-gray-900 dark:text-slate-100">{{ m.bibleStudies ?? '' }}</td>
-                        <td class="text-center py-1.5 px-3 text-sm text-gray-900 dark:text-slate-100">
+                        <td class="text-center py-1.5 px-3 text-body-md text-on-surface">{{ m.bibleStudies ?? '' }}</td>
+                        <td class="text-center py-1.5 px-3 text-body-md text-on-surface">
                           @if (m.auxiliaryPioneer) {
-                            <span class="inline-flex items-center justify-center text-emerald-600" aria-label="Yes" title="Yes">
-                              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                              </svg>
+                            <span class="inline-flex items-center justify-center text-emerald-600 dark:text-emerald-400" aria-label="Yes" title="Yes">
+                              <span class="mi text-base" aria-hidden="true">check</span>
                             </span>
                           } @else {
-                            <span class="text-gray-900 dark:text-slate-100"></span>
+                            <span class="text-on-surface"></span>
                           }
                         </td>
-                        <td class="text-center py-1.5 px-3 text-sm text-gray-900 dark:text-slate-100">{{ m.hours ?? '' }}</td>
-                        <td class="py-1.5 px-3 text-sm text-gray-900 dark:text-slate-100">{{ m.remarks || '' }}</td>
+                        <td class="text-center py-1.5 px-3 text-body-md text-on-surface">{{ m.hours ?? '' }}</td>
+                        <td class="py-1.5 px-3 text-body-md text-on-surface">{{ m.remarks || '' }}</td>
                       </tr>
                     }
                   </tbody>
                   <tfoot>
-                    <tr class="border-t-2 border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/50">
-                      <td class="py-2 px-3 text-sm font-semibold text-gray-900 dark:text-slate-100" colspan="4">Total</td>
-                      <td class="text-center py-2 px-3 text-sm text-gray-900 dark:text-slate-100">{{ getTotalHours(item.record) }}</td>
+                    <tr class="border-t border-outline-variant bg-surface-container-low">
+                      <td class="py-2 px-3 text-title-sm text-on-surface" colspan="4">Total</td>
+                      <td class="text-center py-2 px-3 text-title-sm text-on-surface">{{ getTotalHours(item.record) }}</td>
                       <td></td>
                     </tr>
                   </tfoot>
@@ -349,188 +328,186 @@
   }
 
   @if (reportModalRecord) {
-    <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50 backdrop-blur-[1px]"
+    <div animate.leave="m3-leave" class="m3-scrim items-end sm:items-center px-0 sm:px-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="report-modal-title"
       (click)="closeReportModal()">
-      <div class="relative w-full sm:max-w-4xl max-h-[100dvh] sm:max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700"
+      <div class="m3-dialog relative p-0 sm:max-w-4xl m3-sheet sm:max-h-[90vh] overflow-y-auto"
         (click)="$event.stopPropagation()">
-        <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-t-2xl">
+        <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-6 pt-6 pb-4 border-b border-outline-variant bg-surface-container-high">
           <div class="min-w-0">
-            <h2 id="report-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">Monthly report</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            <h2 id="report-modal-title" class="text-headline-sm text-on-surface">Monthly report</h2>
+            <p class="text-body-md text-on-surface-variant mt-0.5 truncate">
               {{ reportModalRecord.publisher_name }}
-              <span class="text-slate-400 dark:text-slate-500">·</span>
+              <span class="text-outline">·</span>
               {{ reportModalRecord.service_year_start }}–{{ reportModalRecord.service_year_start + 1 }}
             </p>
-            <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
+            <div class="mt-2 flex flex-wrap gap-1.5 text-label-md">
               @if (reportModalRecord.regular_pioneer) {
-                <span class="inline-flex rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5">RP</span>
+                <span class="inline-flex rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 px-2.5 py-0.5">RP</span>
               }
               @if (reportModalRecord.elder) {
-                <span class="inline-flex rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5">Elder</span>
+                <span class="inline-flex rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200 px-2.5 py-0.5">Elder</span>
               }
               @if (reportModalRecord.ministerial_servant) {
-                <span class="inline-flex rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-2 py-0.5">MS</span>
+                <span class="inline-flex rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5">MS</span>
               }
               @if (reportModalRecord.special_pioneer) {
-                <span class="inline-flex rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 px-2 py-0.5">SP</span>
+                <span class="inline-flex rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 px-2.5 py-0.5">SP</span>
               }
               @if (reportModalRecord.field_missionary) {
-                <span class="inline-flex rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 px-2 py-0.5">FM</span>
+                <span class="inline-flex rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5">FM</span>
               }
             </div>
           </div>
           <button type="button"
-            class="shrink-0 p-2 rounded-lg text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+            class="icon-btn -mr-2 -mt-2"
             (click)="closeReportModal()"
             aria-label="Close">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <span class="mi" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <div class="px-5 py-4 space-y-5">
-          <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-700/50 px-4 py-3">
-            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-2">Publisher details</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Most fields are shown for reference. You can set inactive status here.</p>
+        <div class="px-6 py-4 space-y-5">
+          <div class="rounded-m3-lg border border-outline-variant bg-surface-container-low px-4 py-3">
+            <p class="text-title-sm text-on-surface mb-1">Publisher details</p>
+            <p class="text-body-sm text-on-surface-variant mb-3">Most fields are shown for reference. You can set inactive status here.</p>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm">
               <div class="min-w-0">
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Gender</span>
-                <span class="font-medium text-slate-900 dark:text-slate-100 capitalize">{{ reportModalRecord.gender ?? '—' }}</span>
+                <span class="text-label-md text-on-surface-variant block">Gender</span>
+                <span class="text-title-sm text-on-surface capitalize">{{ reportModalRecord.gender ?? '—' }}</span>
               </div>
               <div class="min-w-0">
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Date of birth</span>
-                <span class="font-medium text-slate-900 dark:text-slate-100">{{ formatHumanDate(reportModalRecord.date_of_birth) || '—' }}</span>
+                <span class="text-label-md text-on-surface-variant block">Date of birth</span>
+                <span class="text-title-sm text-on-surface">{{ formatHumanDate(reportModalRecord.date_of_birth) || '—' }}</span>
               </div>
               <div class="min-w-0">
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Date of baptism</span>
-                <span class="font-medium text-slate-900 dark:text-slate-100">{{ formatHumanDate(reportModalRecord.date_of_baptism) || '—' }}</span>
+                <span class="text-label-md text-on-surface-variant block">Date of baptism</span>
+                <span class="text-title-sm text-on-surface">{{ formatHumanDate(reportModalRecord.date_of_baptism) || '—' }}</span>
               </div>
               <div class="min-w-0">
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Hope</span>
-                <span class="font-medium text-slate-900 dark:text-slate-100">
+                <span class="text-label-md text-on-surface-variant block">Hope</span>
+                <span class="text-title-sm text-on-surface">
                   {{ reportModalRecord.anointed ? 'Anointed' : reportModalRecord.other_sheep ? 'Other sheep' : '—' }}
                 </span>
               </div>
               <div class="min-w-0 sm:col-span-2 lg:col-span-1">
-                <span class="text-slate-500 dark:text-slate-400 block text-xs">Group</span>
-                <span class="font-medium text-slate-900 dark:text-slate-100">{{ (reportModalRecord.publisher_group ?? '').trim() || '—' }}</span>
+                <span class="text-label-md text-on-surface-variant block">Group</span>
+                <span class="text-title-sm text-on-surface">{{ (reportModalRecord.publisher_group ?? '').trim() || '—' }}</span>
               </div>
             </div>
-            <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
-              <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+            <div class="mt-3 pt-3 border-t border-outline-variant">
+              <label class="inline-flex items-center gap-2 text-body-md text-on-surface cursor-pointer">
                 <input
                   type="checkbox"
-                  class="rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-primary-500"
+                  class="h-4 w-4 accent-m3-primary"
                   [(ngModel)]="reportModalInactive"
                   name="reportModalInactive" />
                 Set as inactive
               </label>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
-              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1">Pioneer profile</p>
-              <p class="text-xs text-slate-400 dark:text-slate-500 mb-3">Stored per publisher.</p>
+            <div class="mt-4 pt-3 border-t border-outline-variant">
+              <p class="text-title-sm text-on-surface mb-1">Pioneer profile</p>
+              <p class="text-body-sm text-on-surface-variant mb-3">Stored per publisher.</p>
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-700/50 p-3 space-y-2">
-                  <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Auxillary Pioneering</p>
+                <div class="rounded-m3-md border border-outline-variant bg-surface-container-lowest p-3 space-y-2">
+                  <p class="text-label-lg text-on-surface">Auxillary Pioneering</p>
                   @for (ap of reportModalAuxiliaryPeriods; track $index) {
-                    <div class="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-700/40 p-2.5 space-y-2">
+                    <div class="rounded-m3-sm bg-surface-container p-2.5 space-y-2">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Period {{ $index + 1 }}</span>
+                        <span class="text-label-md text-on-surface-variant">Period {{ $index + 1 }}</span>
                         <button type="button"
-                          class="text-xs text-red-600 hover:text-red-700 font-medium"
+                          class="btn btn-text min-h-[2rem] px-2 text-m3-error hover:bg-m3-error/10"
                           (click)="removeReportModalAuxiliaryPeriodRow($index)">Remove</button>
                       </div>
                       <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Approved</label>
+                        <label class="ms-field-label block mb-1">Approved</label>
                         <div class="flex items-center gap-2">
                           <input type="text"
-                            class="w-full px-2.5 py-1.5 border border-slate-200 bg-white text-slate-900 rounded-md dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400"
+                            class="ms-field"
                             [value]="ap.approvedOn ? formatHumanDate(ap.approvedOn) : ''"
                             placeholder="Select a date"
                             readonly />
                           <input #reportAuxApprovedPicker type="date" class="sr-only"
                             [(ngModel)]="ap.approvedOn" [name]="'reportAuxApproved' + $index" />
                           <button type="button"
-                            class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50"
+                            class="icon-btn"
                             (click)="openDatePicker(reportAuxApprovedPicker)"
-                            aria-label="Open approved date picker">📅</button>
+                            aria-label="Open approved date picker"><span class="mi" aria-hidden="true">calendar_month</span></button>
                         </div>
                       </div>
                       <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Stopped</label>
+                        <label class="ms-field-label block mb-1">Stopped</label>
                         <div class="flex items-center gap-2">
                           <input type="text"
-                            class="w-full px-2.5 py-1.5 border border-slate-200 bg-white text-slate-900 rounded-md dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400"
+                            class="ms-field"
                             [value]="ap.endedOn ? formatHumanDate(ap.endedOn) : ''"
                             placeholder="Select a date"
                             readonly />
                           <input #reportAuxEndedPicker type="date" class="sr-only"
                             [(ngModel)]="ap.endedOn" [name]="'reportAuxEnded' + $index" />
                           <button type="button"
-                            class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50"
+                            class="icon-btn"
                             (click)="openDatePicker(reportAuxEndedPicker)"
-                            aria-label="Open stopped date picker">📅</button>
+                            aria-label="Open stopped date picker"><span class="mi" aria-hidden="true">calendar_month</span></button>
                         </div>
                       </div>
                     </div>
                   }
                   <button type="button"
-                    class="w-full sm:w-auto px-2.5 py-1.5 rounded-md text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+                    class="btn btn-outline-primary min-h-[2rem] px-4 w-full sm:w-auto"
                     (click)="addReportModalAuxiliaryPeriodRow()">
                     Add Pioneering Date
                   </button>
                 </div>
 
-                <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-700/50 p-3 space-y-2">
-                  <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Regular Pioneering</p>
+                <div class="rounded-m3-md border border-outline-variant bg-surface-container-lowest p-3 space-y-2">
+                  <p class="text-label-lg text-on-surface">Regular Pioneering</p>
                   @for (rp of reportModalRegularPeriods; track $index) {
-                    <div class="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-700/40 p-2.5 space-y-2">
+                    <div class="rounded-m3-sm bg-surface-container p-2.5 space-y-2">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Period {{ $index + 1 }}</span>
+                        <span class="text-label-md text-on-surface-variant">Period {{ $index + 1 }}</span>
                         <button type="button"
-                          class="text-xs text-red-600 hover:text-red-700 font-medium"
+                          class="btn btn-text min-h-[2rem] px-2 text-m3-error hover:bg-m3-error/10"
                           (click)="removeReportModalRegularPeriodRow($index)">Remove</button>
                       </div>
                       <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Approved</label>
+                        <label class="ms-field-label block mb-1">Approved</label>
                         <div class="flex items-center gap-2">
                           <input type="text"
-                            class="w-full px-2.5 py-1.5 border border-slate-200 bg-white text-slate-900 rounded-md dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400"
+                            class="ms-field"
                             [value]="rp.approvedOn ? formatHumanDate(rp.approvedOn) : ''"
                             placeholder="Select a date"
                             readonly />
                           <input #reportRegApprovedPicker type="date" class="sr-only"
                             [(ngModel)]="rp.approvedOn" [name]="'reportRegApproved' + $index" />
                           <button type="button"
-                            class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50"
+                            class="icon-btn"
                             (click)="openDatePicker(reportRegApprovedPicker)"
-                            aria-label="Open approved date picker">📅</button>
+                            aria-label="Open approved date picker"><span class="mi" aria-hidden="true">calendar_month</span></button>
                         </div>
                       </div>
                       <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Stopped</label>
+                        <label class="ms-field-label block mb-1">Stopped</label>
                         <div class="flex items-center gap-2">
                           <input type="text"
-                            class="w-full px-2.5 py-1.5 border border-slate-200 bg-white text-slate-900 rounded-md dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400"
+                            class="ms-field"
                             [value]="rp.stoppedOn ? formatHumanDate(rp.stoppedOn) : ''"
                             placeholder="Select a date"
                             readonly />
                           <input #reportRegStoppedPicker type="date" class="sr-only"
                             [(ngModel)]="rp.stoppedOn" [name]="'reportRegStopped' + $index" />
                           <button type="button"
-                            class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50"
+                            class="icon-btn"
                             (click)="openDatePicker(reportRegStoppedPicker)"
-                            aria-label="Open stopped date picker">📅</button>
+                            aria-label="Open stopped date picker"><span class="mi" aria-hidden="true">calendar_month</span></button>
                         </div>
                       </div>
                     </div>
                   }
                   <button type="button"
-                    class="w-full sm:w-auto px-2.5 py-1.5 rounded-md text-xs font-medium border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+                    class="btn btn-outline-primary min-h-[2rem] px-4 w-full sm:w-auto"
                     (click)="addReportModalRegularPeriodRow()">
                     Add Pioneering Date
                   </button>
@@ -540,45 +517,45 @@
           </div>
 
           <div>
-            <h3 class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Monthly fields</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Enter or update ministry activity below. The list on this page stays read-only until you save.</p>
-            <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+            <h3 class="text-title-md text-on-surface mb-1">Monthly fields</h3>
+            <p class="text-body-sm text-on-surface-variant mb-3">Enter or update ministry activity below. The list on this page stays read-only until you save.</p>
+            <div class="overflow-x-auto rounded-m3-md border border-outline-variant bg-surface-container-lowest">
               <table class="w-full min-w-[700px]">
                 <thead>
-                  <tr class="bg-slate-50 dark:bg-slate-700/50">
-                    <th class="text-left py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400">Month</th>
-                    <th class="text-center py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400">Shared in Ministry</th>
-                    <th class="text-center py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400">Bible Studies</th>
-                    <th class="text-center py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400">Auxiliary Pioneer</th>
-                    <th class="text-center py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400 w-24">Hours</th>
-                    <th class="text-left py-2.5 px-3 text-xs font-medium text-slate-600 dark:text-slate-400">Remarks</th>
+                  <tr class="bg-surface-container-low">
+                    <th class="text-left py-2.5 px-3 text-label-md text-on-surface-variant">Month</th>
+                    <th class="text-center py-2.5 px-3 text-label-md text-on-surface-variant">Shared in Ministry</th>
+                    <th class="text-center py-2.5 px-3 text-label-md text-on-surface-variant">Bible Studies</th>
+                    <th class="text-center py-2.5 px-3 text-label-md text-on-surface-variant">Auxiliary Pioneer</th>
+                    <th class="text-center py-2.5 px-3 text-label-md text-on-surface-variant w-24">Hours</th>
+                    <th class="text-left py-2.5 px-3 text-label-md text-on-surface-variant">Remarks</th>
                   </tr>
                 </thead>
                 <tbody>
                   @for (row of reportModalMonths; track row.month) {
-                    <tr class="border-t border-slate-200 dark:border-slate-700">
-                      <td class="py-2 px-3 text-sm text-slate-900 dark:text-slate-100 font-medium">{{ row.month }}</td>
+                    <tr class="border-t border-outline-variant/60">
+                      <td class="py-2 px-3 text-title-sm text-on-surface">{{ row.month }}</td>
                       <td class="text-center py-2 px-3">
-                        <input type="checkbox" class="rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-primary-500"
+                        <input type="checkbox" class="h-4 w-4 accent-m3-primary"
                           [(ngModel)]="row.sharedInMinistry" [name]="'modalShared' + row.month" />
                       </td>
                       <td class="py-2 px-3">
                         <input type="number" min="0" step="1"
-                          class="w-full px-2 py-1 border border-slate-200 rounded text-sm text-center focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400"
+                          class="ms-field px-2 py-1 rounded-m3-sm text-center"
                           [(ngModel)]="row.bibleStudies" [name]="'modalBible' + row.month" />
                       </td>
                       <td class="text-center py-2 px-3">
-                        <input type="checkbox" class="rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-primary-500"
+                        <input type="checkbox" class="h-4 w-4 accent-m3-primary"
                           [(ngModel)]="row.auxiliaryPioneer" [name]="'modalAux' + row.month" />
                       </td>
                       <td class="py-2 px-3">
                         <input type="number" min="0" step="0.5"
-                          class="w-full px-2 py-1 border border-slate-200 rounded text-sm text-center focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400"
+                          class="ms-field px-2 py-1 rounded-m3-sm text-center"
                           [(ngModel)]="row.hours" [name]="'modalHours' + row.month" />
                       </td>
                       <td class="py-2 px-3">
                         <input type="text"
-                          class="w-full px-2 py-1 border border-slate-200 rounded text-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400"
+                          class="ms-field px-2 py-1 rounded-m3-sm"
                           [(ngModel)]="row.remarks" [name]="'modalRemarks' + row.month" placeholder="Remarks" />
                       </td>
                     </tr>
@@ -588,15 +565,15 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-end gap-2 pb-2 sm:pb-0 pt-1 border-t border-slate-100 dark:border-slate-700">
+          <div class="flex flex-wrap items-center justify-end gap-2 pb-2 pt-4 border-t border-outline-variant">
             <button type="button"
-              class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+              class="btn btn-text disabled:opacity-40 disabled:pointer-events-none"
               [disabled]="reportModalSaving"
               (click)="closeReportModal()">
               Cancel
             </button>
             <button type="button"
-              class="btn btn-primary px-4 py-2 rounded-lg text-sm font-medium"
+              class="btn btn-primary"
               [disabled]="reportModalSaving"
               (click)="saveReportModal()">
               {{ reportModalSaving ? 'Saving...' : 'Save report' }}
@@ -605,22 +582,22 @@
         </div>
 
         @if (reportModalPendingPioneerRemoval) {
-          <div class="absolute inset-0 z-20 flex items-center justify-center p-4 bg-slate-900/45"
+          <div animate.leave="m3-leave" class="absolute inset-0 z-20 flex items-center justify-center p-4 bg-black/40 animate-[m3-fade-in_200ms_linear]"
             (click)="cancelReportModalPioneerPeriodRemoval()">
-            <div class="w-full max-w-sm bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl p-4"
+            <div class="m3-dialog max-w-sm"
               (click)="$event.stopPropagation()">
-              <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100">Remove period?</h3>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              <h3 class="text-headline-sm text-on-surface">Remove period?</h3>
+              <p class="text-body-md text-on-surface-variant mt-2">
                 This period will be removed from the form.
               </p>
-              <div class="mt-4 flex items-center justify-end gap-2">
+              <div class="mt-6 flex items-center justify-end gap-2">
                 <button type="button"
-                  class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+                  class="btn btn-text"
                   (click)="cancelReportModalPioneerPeriodRemoval()">
                   Cancel
                 </button>
                 <button type="button"
-                  class="px-3 py-2 rounded-lg text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition-colors"
+                  class="btn btn-danger"
                   (click)="confirmReportModalPioneerPeriodRemoval()">
                   Remove
                 </button>
@@ -633,75 +610,73 @@
   }
 
   @if (pioneeringHistoryModalOpen) {
-    <div class="fixed inset-0 z-[55] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50 backdrop-blur-[1px]"
+    <div animate.leave="m3-leave" class="m3-scrim z-[125] items-end sm:items-center px-0 sm:px-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pioneering-history-title"
       (click)="closePioneeringHistoryModal()">
-      <div class="w-full sm:max-w-3xl max-h-[100dvh] sm:max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700"
+      <div class="m3-dialog p-0 sm:max-w-3xl m3-sheet sm:max-h-[90vh] overflow-y-auto"
         (click)="$event.stopPropagation()">
-        <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-t-2xl">
+        <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-6 pt-6 pb-4 border-b border-outline-variant bg-surface-container-high">
           <div class="min-w-0">
-            <h2 id="pioneering-history-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">Pioneering history</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">{{ pioneeringHistoryPublisherName }}</p>
+            <h2 id="pioneering-history-title" class="text-headline-sm text-on-surface">Pioneering history</h2>
+            <p class="text-body-md text-on-surface-variant mt-0.5 truncate">{{ pioneeringHistoryPublisherName }}</p>
           </div>
           <button type="button"
-            class="shrink-0 p-2 rounded-lg text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+            class="icon-btn -mr-2 -mt-2"
             (click)="closePioneeringHistoryModal()"
             aria-label="Close">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <span class="mi" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <div class="px-5 py-4 space-y-5">
+        <div class="px-6 py-4 space-y-5">
           @if (pioneeringHistoryLoading) {
-            <p class="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">Loading history…</p>
+            <p class="text-body-md text-on-surface-variant py-6 text-center">Loading history…</p>
           } @else if (pioneeringHistoryError) {
-            <p class="text-sm text-red-600 py-4">{{ pioneeringHistoryError }}</p>
+            <p class="text-body-md text-m3-error py-4">{{ pioneeringHistoryError }}</p>
           } @else {
-            <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-700/50 px-4 py-3">
-              <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">Profile milestones</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Stored once per publisher (Add Records).</p>
-              <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Auxillary Pioneering</p>
+            <div class="rounded-m3-lg border border-outline-variant bg-surface-container-low px-4 py-3">
+              <p class="text-title-sm text-on-surface mb-1">Profile milestones</p>
+              <p class="text-body-sm text-on-surface-variant mb-3">Stored once per publisher (Add Records).</p>
+              <p class="text-label-lg text-on-surface mb-1.5">Auxillary Pioneering</p>
               @if (pioneeringHistoryProfile.auxiliary_pioneer_periods.length === 0) {
-                <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">—</p>
+                <p class="text-body-md text-on-surface-variant mb-3">—</p>
               } @else {
                 <ul class="space-y-2 mb-3 text-sm">
                   @for (ap of pioneeringHistoryProfile.auxiliary_pioneer_periods; track $index) {
-                    <li class="rounded-md border border-slate-100 dark:border-slate-700 bg-white/70 dark:bg-slate-700/50 px-3 py-2">
-                      <span class="text-xs text-slate-500 dark:text-slate-400">Period {{ $index + 1 }}</span>
+                    <li class="rounded-m3-sm border border-outline-variant/60 bg-surface-container-lowest px-3 py-2">
+                      <span class="text-label-md text-on-surface-variant">Period {{ $index + 1 }}</span>
                       <div class="mt-1 grid grid-cols-2 sm:grid-cols-2 gap-2">
                         <div>
-                          <span class="text-slate-500 dark:text-slate-400 block text-xs">Approved</span>
-                          <span class="font-medium text-slate-900 dark:text-slate-100">{{ formatHumanDate(ap.approved_on) || '—' }}</span>
+                          <span class="text-label-md text-on-surface-variant block">Approved</span>
+                          <span class="text-title-sm text-on-surface">{{ formatHumanDate(ap.approved_on) || '—' }}</span>
                         </div>
                         <div>
-                          <span class="text-slate-500 dark:text-slate-400 block text-xs">Stopped</span>
-                          <span class="font-medium text-slate-900 dark:text-slate-100">{{ formatHumanDate(ap.ended_on) || '—' }}</span>
+                          <span class="text-label-md text-on-surface-variant block">Stopped</span>
+                          <span class="text-title-sm text-on-surface">{{ formatHumanDate(ap.ended_on) || '—' }}</span>
                         </div>
                       </div>
                     </li>
                   }
                 </ul>
               }
-              <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Regular Pioneering</p>
+              <p class="text-label-lg text-on-surface mb-1.5">Regular Pioneering</p>
               @if (pioneeringHistoryProfile.regular_pioneer_periods.length === 0) {
-                <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">—</p>
+                <p class="text-body-md text-on-surface-variant mb-1">—</p>
               } @else {
                 <ul class="space-y-2 text-sm">
                   @for (rp of pioneeringHistoryProfile.regular_pioneer_periods; track $index) {
-                    <li class="rounded-md border border-slate-100 dark:border-slate-700 bg-white/70 dark:bg-slate-700/50 px-3 py-2">
-                      <span class="text-xs text-slate-500 dark:text-slate-400">Period {{ $index + 1 }}</span>
+                    <li class="rounded-m3-sm border border-outline-variant/60 bg-surface-container-lowest px-3 py-2">
+                      <span class="text-label-md text-on-surface-variant">Period {{ $index + 1 }}</span>
                       <div class="mt-1 grid grid-cols-2 gap-2">
                         <div>
-                          <span class="text-slate-500 dark:text-slate-400 block text-xs">Approved</span>
-                          <span class="font-medium text-slate-900 dark:text-slate-100">{{ formatHumanDate(rp.approved_on) || '—' }}</span>
+                          <span class="text-label-md text-on-surface-variant block">Approved</span>
+                          <span class="text-title-sm text-on-surface">{{ formatHumanDate(rp.approved_on) || '—' }}</span>
                         </div>
                         <div>
-                          <span class="text-slate-500 dark:text-slate-400 block text-xs">Stopped</span>
-                          <span class="font-medium text-slate-900 dark:text-slate-100">{{ formatHumanDate(rp.stopped_on) || '—' }}</span>
+                          <span class="text-label-md text-on-surface-variant block">Stopped</span>
+                          <span class="text-title-sm text-on-surface">{{ formatHumanDate(rp.stopped_on) || '—' }}</span>
                         </div>
                       </div>
                     </li>
@@ -711,15 +686,15 @@
             </div>
 
             @if (pioneeringHistoryRecords.length === 0) {
-              <p class="text-sm text-slate-500 dark:text-slate-400">No publisher records found for this name.</p>
+              <p class="text-body-md text-on-surface-variant">No publisher records found for this name.</p>
             } @else {
               @let chart = pioneeringHistoryMonthAxisChart();
-              <div class="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
-                <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
-                  <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">Hours by month (service year)</p>
+              <div class="rounded-m3-lg border border-outline-variant overflow-hidden">
+                <div class="px-4 py-2.5 bg-surface-container-low border-b border-outline-variant">
+                  <p class="text-label-lg text-on-surface-variant">Hours by month (service year)</p>
                 </div>
                 @if (chart) {
-                  <div class="px-2 py-3 bg-white dark:bg-slate-800">
+                  <div class="px-2 py-3 bg-surface-container-lowest">
                     <svg
                       class="w-full max-w-xl mx-auto h-52 block"
                       [attr.viewBox]="'0 0 ' + chart.viewBoxWidth + ' ' + chart.viewBoxHeight"
@@ -731,37 +706,40 @@
                           [attr.y1]="tk.y"
                           [attr.x2]="chart.plotRight"
                           [attr.y2]="tk.y"
-                          stroke="#f1f5f9"
+                          class="text-outline-variant/50"
+                          stroke="currentColor"
                           stroke-width="1" />
                         <text
                           [attr.x]="chart.plotLeft - 6"
                           [attr.y]="tk.y + 4"
                           text-anchor="end"
-                          class="fill-slate-500"
+                          class="fill-on-surface-variant"
                           font-size="9"
-                          font-family="system-ui, sans-serif">{{ tk.label }}</text>
+                          font-family="Roboto, system-ui, sans-serif">{{ tk.label }}</text>
                       }
                       <line
                         [attr.x1]="chart.plotLeft"
                         [attr.y1]="chart.plotTop"
                         [attr.x2]="chart.plotLeft"
                         [attr.y2]="chart.plotBottom"
-                        stroke="#cbd5e1"
+                        class="text-outline-variant"
+                        stroke="currentColor"
                         stroke-width="1" />
                       <line
                         [attr.x1]="chart.plotLeft"
                         [attr.y1]="chart.plotBottom"
                         [attr.x2]="chart.plotRight"
                         [attr.y2]="chart.plotBottom"
-                        stroke="#cbd5e1"
+                        class="text-outline-variant"
+                        stroke="currentColor"
                         stroke-width="1" />
                       <text
                         [attr.x]="chart.plotLeft - 4"
                         [attr.y]="chart.plotTop - 4"
                         text-anchor="start"
-                        class="fill-slate-500"
+                        class="fill-on-surface-variant"
                         font-size="9"
-                        font-family="system-ui, sans-serif">Hours</text>
+                        font-family="Roboto, system-ui, sans-serif">Hours</text>
                       @for (s of chart.series; track s.yearLabel) {
                         <polyline
                           [attr.points]="s.polylinePoints"
@@ -775,7 +753,7 @@
                             [attr.cx]="pt.cx"
                             [attr.cy]="pt.cy"
                             r="3.5"
-                            fill="#fff"
+                            class="fill-surface-container-lowest"
                             [attr.stroke]="s.stroke"
                             stroke-width="2"
                             [attr.title]="pt.tip" />
@@ -786,14 +764,14 @@
                           [attr.x]="xm.x"
                           [attr.y]="chart.plotBottom + 16"
                           text-anchor="middle"
-                          class="fill-slate-600"
+                          class="fill-on-surface-variant"
                           font-size="9"
-                          font-family="system-ui, sans-serif">{{ xm.label }}</text>
+                          font-family="Roboto, system-ui, sans-serif">{{ xm.label }}</text>
                       }
                     </svg>
                     <div class="flex flex-wrap justify-center gap-x-4 gap-y-1.5 mt-2 px-2">
                       @for (s of chart.series; track s.yearLabel) {
-                        <span class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+                        <span class="inline-flex items-center gap-1.5 text-label-md text-on-surface-variant">
                           <span class="inline-block w-3 h-0.5 rounded-full shrink-0" [style.background]="s.stroke"></span>
                           {{ s.yearLabel }}
                         </span>
@@ -804,26 +782,26 @@
               </div>
 
               <div>
-                <h3 class="text-sm font-medium text-slate-800 dark:text-slate-200 mb-2">By service year</h3>
-                <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
-                  <table class="w-full min-w-[520px] text-sm">
+                <h3 class="text-title-md text-on-surface mb-2">By service year</h3>
+                <div class="overflow-x-auto rounded-m3-md border border-outline-variant bg-surface-container-lowest">
+                  <table class="m3-table min-w-[520px]">
                     <thead>
-                      <tr class="bg-slate-50 dark:bg-slate-700/50 text-left text-xs font-medium text-slate-600 dark:text-slate-400">
-                        <th class="py-2.5 px-3">Service year</th>
-                        <th class="py-2.5 px-3 text-center">Regular pioneer</th>
-                        <th class="py-2.5 px-3 text-center">Aux. months</th>
-                        <th class="py-2.5 px-3">Aux. months (detail)</th>
-                        <th class="py-2.5 px-3 text-right">Total hours</th>
+                      <tr class="bg-surface-container-low">
+                        <th class="text-left">Service year</th>
+                        <th class="text-center">Regular pioneer</th>
+                        <th class="text-center">Aux. months</th>
+                        <th class="text-left">Aux. months (detail)</th>
+                        <th class="text-right">Total hours</th>
                       </tr>
                     </thead>
                     <tbody>
                       @for (row of pioneeringHistoryRecords; track recordRowKey(row)) {
-                        <tr class="border-t border-slate-100 dark:border-slate-700">
-                          <td class="py-2 px-3 font-medium text-slate-900 dark:text-slate-100">{{ serviceYearRangeLabel(row.service_year_start) }}</td>
-                          <td class="py-2 px-3 text-center text-slate-800 dark:text-slate-200">{{ row.regular_pioneer ? 'Yes' : '—' }}</td>
-                          <td class="py-2 px-3 text-center text-slate-800 dark:text-slate-200">{{ countAuxiliaryPioneerMonths(row) }}</td>
-                          <td class="py-2 px-3 text-slate-700 dark:text-slate-300 text-xs">{{ auxiliaryPioneerMonthsSummary(row) }}</td>
-                          <td class="py-2 px-3 text-right tabular-nums text-slate-900 dark:text-slate-100">{{ getTotalHours(row) }}</td>
+                        <tr>
+                          <td class="font-medium">{{ serviceYearRangeLabel(row.service_year_start) }}</td>
+                          <td class="text-center">{{ row.regular_pioneer ? 'Yes' : '—' }}</td>
+                          <td class="text-center">{{ countAuxiliaryPioneerMonths(row) }}</td>
+                          <td class="text-body-sm text-on-surface-variant">{{ auxiliaryPioneerMonthsSummary(row) }}</td>
+                          <td class="text-right tabular-nums">{{ getTotalHours(row) }}</td>
                         </tr>
                       }
                     </tbody>
@@ -834,9 +812,9 @@
           }
         </div>
 
-        <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-700 flex justify-end">
+        <div class="px-6 py-4 border-t border-outline-variant flex justify-end">
           <button type="button"
-            class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+            class="btn btn-text"
             (click)="closePioneeringHistoryModal()">
             Close
           </button>

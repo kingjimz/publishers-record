@@ -3,8 +3,8 @@
 }
 
 @keyframes prefill-flash {
-  0%   { background-color: color-mix(in srgb, #6366f1 20%, transparent); }
-  60%  { background-color: color-mix(in srgb, #6366f1 20%, transparent); }
+  0%   { background-color: color-mix(in srgb, #4f46e5 20%, transparent); }
+  60%  { background-color: color-mix(in srgb, #4f46e5 20%, transparent); }
   100% { background-color: transparent; }
 }
 

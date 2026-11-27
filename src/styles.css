@@ -1,10 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* Material 3 color roles (RGB triplets so Tailwind opacity modifiers work). */
+  :root {
+    --primary: 79 70 229;
+    --on-primary: 255 255 255;
+    --primary-container: 226 224 255;
+    --on-primary-container: 21 18 74;
+    --secondary-container: 226 225 249;
+    --on-secondary-container: 29 28 53;
+    --tertiary-container: 255 216 236;
+    --on-tertiary-container: 62 19 44;
+    --error: 186 26 26;
+    --on-error: 255 255 255;
+    --error-container: 255 218 214;
+    --on-error-container: 65 0 2;
+    --surface: 250 249 255;
+    --surface-dim: 219 218 230;
+    --surface-container-lowest: 255 255 255;
+    --surface-container-low: 244 243 252;
+    --surface-container: 238 237 248;
+    --surface-container-high: 232 231 243;
+    --surface-container-highest: 227 227 238;
+    --on-surface: 27 27 39;
+    --on-surface-variant: 70 70 90;
+    --outline: 119 119 140;
+    --outline-variant: 201 201 216;
+    --inverse-surface: 48 48 60;
+    --inverse-on-surface: 242 240 250;
+    color-scheme: light;
+  }
+
+  .dark {
+    --primary: 197 195 255;
+    --on-primary: 35 31 110;
+    --primary-container: 49 42 153;
+    --on-primary-container: 226 224 255;
+    --secondary-container: 68 67 96;
+    --on-secondary-container: 226 225 249;
+    --tertiary-container: 99 59 82;
+    --on-tertiary-container: 255 216 236;
+    --error: 255 180 171;
+    --on-error: 105 0 5;
+    --error-container: 147 0 10;
+    --on-error-container: 255 218 214;
+    --surface: 21 21 29;
+    --surface-dim: 13 13 19;
+    --surface-container-lowest: 13 13 19;
+    --surface-container-low: 27 27 37;
+    --surface-container: 34 34 46;
+    --surface-container-high: 42 42 56;
+    --surface-container-highest: 53 53 68;
+    --on-surface: 228 227 238;
+    --on-surface-variant: 199 198 214;
+    --outline: 145 144 162;
+    --outline-variant: 70 70 88;
+    --inverse-surface: 228 227 238;
+    --inverse-on-surface: 48 48 60;
+    color-scheme: dark;
+  }
+
   *,
   *::before,
   *::after {
@@ -18,12 +78,12 @@
   }
 
   body {
-    @apply bg-slate-100 text-gray-900;
-    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    @apply bg-surface text-on-surface;
+    font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
-
 
   /* Hide scrollbars while keeping scroll (wheel, touch, keyboard) working. */
   * {
@@ -35,126 +95,470 @@
     display: none; /* Chrome, Safari, Opera */
   }
 
+  /* Scroll lock: while any dialog or sheet is open, the page behind it does not scroll. */
+  html:has(.m3-scrim),
+  html:has(.ms-modal-backdrop) {
+    overflow: hidden;
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold text-slate-900;
-    letter-spacing: -0.02em;
+    @apply font-medium text-on-surface;
+    letter-spacing: 0;
   }
 }
 
 @layer components {
+  /* ── Icons: Material Symbols Rounded ─────────────────────────────────── */
+  .mi {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 1.25rem;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    flex-shrink: 0;
+    user-select: none;
+    font-feature-settings: 'liga';
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .mi-fill {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* ── Legacy header gradient (kept for any remaining users) ───────────── */
   .page-header {
-    @apply bg-gradient-to-r from-primary-700 via-primary-600 to-primary-500 text-white shadow-soft-lg;
+    @apply bg-surface text-on-surface;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .btn,
+  .ms-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-label-lg select-none;
+    @apply transition-all duration-200 ease-m3 active:scale-[0.98];
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
   }
 
   .btn {
-    @apply transition-all duration-300 ease-in-out;
-  }
-
-  .btn-primary {
-    @apply bg-primary-500 text-white shadow-soft;
-    @apply hover:bg-primary-600 hover:shadow-soft-lg;
-    /* Disabled: static muted look — no hover/active brightening */
-    @apply disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none;
-    @apply disabled:hover:bg-gray-200 disabled:hover:text-gray-400 disabled:hover:shadow-none;
-    @apply disabled:active:bg-gray-200 disabled:cursor-not-allowed;
-  }
-
-  .btn-outline-primary {
-    @apply border border-primary-300 text-primary-600 hover:bg-primary-50;
-  }
-
-  .btn-outline-secondary {
-    @apply border border-gray-300 text-gray-700 hover:bg-gray-50;
-  }
-
-  .btn-outline-danger {
-    @apply border border-red-300 text-red-600 hover:bg-red-50;
-  }
-
-  .form-control,
-  .form-select {
-    @apply border-gray-200 bg-white text-gray-900;
-    @apply focus:border-primary-400 focus:ring-2 focus:ring-primary-200;
-    @apply transition-all duration-300;
-  }
-
-  /* Meeting scheduler (ms-) */
-  .ms-field {
-    @apply w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700/60 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-sm outline-none transition-shadow duration-150;
-    @apply focus:border-primary-500 dark:focus:border-primary-400 focus:ring-2 focus:ring-primary-500/20 dark:focus:ring-primary-400/25;
-  }
-
-  .ms-field-label {
-    @apply text-xs font-medium text-slate-600 dark:text-slate-400;
+    @apply min-h-[2.5rem] px-6;
   }
 
   .ms-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition-all duration-150 active:scale-[0.98];
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
-    @apply disabled:opacity-50 disabled:pointer-events-none;
+    @apply disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  /* FilledButton */
+  .btn-primary,
+  .ms-btn-primary {
+    @apply bg-m3-primary text-on-primary;
+    @apply hover:shadow-m3-1 hover:brightness-110;
   }
 
   .ms-btn-primary {
-    @apply bg-primary-600 px-4 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-500 hover:shadow-md;
+    @apply min-h-[2.5rem] px-6 py-2;
+  }
+
+  .btn-primary {
+    /* Disabled: static muted look, no hover/active brightening */
+    @apply disabled:bg-on-surface/10 disabled:text-on-surface/40 disabled:shadow-none disabled:brightness-100;
+    @apply disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  /* FilledTonalButton */
+  .btn-tonal {
+    @apply bg-secondary-container text-on-secondary-container hover:shadow-m3-1 hover:brightness-95 dark:hover:brightness-110;
+    @apply disabled:bg-on-surface/10 disabled:text-on-surface/40 disabled:shadow-none disabled:cursor-not-allowed;
+  }
+
+  /* OutlinedButton */
+  .btn-outline-primary {
+    @apply border border-outline text-m3-primary hover:bg-m3-primary/10;
+  }
+
+  .btn-outline-secondary {
+    @apply border border-outline text-on-surface-variant hover:bg-on-surface/5;
+  }
+
+  .btn-outline-danger {
+    @apply border border-outline text-m3-error hover:bg-m3-error/10;
   }
 
   .ms-btn-secondary {
-    @apply border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700/70 hover:border-slate-300 dark:hover:border-slate-600;
+    @apply min-h-[2.5rem] border border-outline bg-transparent px-6 py-2 text-m3-primary hover:bg-m3-primary/10;
+  }
+
+  /* TextButton */
+  .btn-text {
+    @apply px-3 text-m3-primary hover:bg-m3-primary/10;
+  }
+
+  /* Filled error button */
+  .btn-danger {
+    @apply bg-m3-error text-on-error hover:shadow-m3-1 hover:brightness-110;
+  }
+
+  .btn-text,
+  .btn-danger,
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  .btn-outline-danger {
+    @apply disabled:opacity-40 disabled:pointer-events-none;
   }
 
   .ms-btn-ghost {
-    @apply rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/70 hover:text-slate-700 dark:hover:text-slate-200 focus-visible:ring-slate-400;
+    @apply text-on-surface-variant hover:bg-on-surface/10 hover:text-on-surface;
   }
 
   .ms-btn-danger {
-    @apply bg-red-600 px-4 py-2.5 font-semibold text-white shadow-sm hover:bg-red-500 focus-visible:ring-red-500;
+    @apply min-h-[2.5rem] bg-m3-error px-6 py-2 text-on-error hover:shadow-m3-1 hover:brightness-110;
   }
 
+  /* IconButton */
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface-variant;
+    @apply transition-colors duration-200 ease-m3 hover:bg-on-surface/10 active:bg-on-surface/15;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary;
+    @apply disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  /* ── Text fields (outlined) ──────────────────────────────────────────── */
+  .ms-field,
+  .form-control,
+  .form-select {
+    @apply w-full rounded-m3-md border border-outline bg-transparent px-3.5 py-2.5 text-sm text-on-surface outline-none;
+    @apply placeholder:text-on-surface-variant/70 transition-shadow duration-150 ease-m3;
+    @apply hover:border-on-surface;
+    @apply focus:border-m3-primary focus:ring-1 focus:ring-m3-primary;
+    @apply disabled:border-on-surface/20 disabled:text-on-surface/40 disabled:hover:border-on-surface/20;
+  }
+
+  .ms-field-label {
+    @apply text-label-md text-on-surface-variant;
+  }
+
+  /* ── Chips and badges ────────────────────────────────────────────────── */
   .ms-chip {
-    @apply inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 ring-1 ring-inset;
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
-    @apply disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center gap-1.5 rounded-m3-sm px-3 py-1.5 text-label-md transition-colors duration-150 ease-m3 ring-1 ring-inset;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary;
+    @apply disabled:opacity-40 disabled:pointer-events-none;
   }
 
   .ms-chip-primary {
-    @apply bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 ring-primary-600/10 dark:ring-primary-400/20 hover:bg-primary-100 dark:hover:bg-primary-900/50;
+    @apply bg-secondary-container text-on-secondary-container ring-transparent hover:brightness-95 dark:hover:brightness-110;
   }
 
   .ms-chip-neutral {
-    @apply bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 ring-slate-600/10 dark:ring-slate-400/10 hover:bg-slate-200 dark:hover:bg-slate-600;
+    @apply bg-transparent text-on-surface-variant ring-outline hover:bg-on-surface/5;
   }
 
   .ms-chip-danger {
-    @apply bg-transparent text-red-600 dark:text-red-400 ring-transparent hover:bg-red-50 dark:hover:bg-red-900/30 hover:ring-red-600/10 dark:hover:ring-red-400/20;
+    @apply bg-transparent text-m3-error ring-transparent hover:bg-m3-error/10;
   }
 
   .ms-badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-label-md ring-1 ring-inset;
   }
 
-  .ms-card {
-    @apply rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800 shadow-soft;
+  .m3-badge {
+    @apply inline-flex items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 text-label-md text-on-secondary-container;
   }
 
-  .ms-modal-backdrop {
-    @apply fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center px-4;
-    animation: ms-backdrop-in 150ms ease-out;
+  /* ── Cards ───────────────────────────────────────────────────────────── */
+  /* Outlined card */
+  .ms-card,
+  .m3-card {
+    @apply rounded-m3-lg border border-outline-variant bg-surface-container-lowest;
   }
 
-  .ms-modal-panel {
-    @apply w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-2xl ring-1 ring-slate-900/5 dark:ring-white/5 p-5;
-    animation: ms-panel-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Filled card */
+  .m3-card-filled {
+    @apply rounded-m3-lg bg-surface-container;
+  }
+
+  /* Elevated card */
+  .m3-card-elevated {
+    @apply rounded-m3-lg bg-surface-container-low shadow-m3-1;
+  }
+
+  /* ── Dialogs ─────────────────────────────────────────────────────────── */
+  .ms-modal-backdrop,
+  .m3-scrim {
+    @apply fixed inset-0 z-[120] flex items-center justify-center bg-black/40 px-4;
+    animation: m3-fade-in 200ms linear backwards;
+    /* Parents using space-y-* would otherwise push the fixed scrim down. */
+    margin: 0 !important;
+    overscroll-behavior: contain;
+  }
+
+  .ms-modal-panel,
+  .m3-dialog {
+    @apply w-full rounded-m3-xl bg-surface-container-high p-6 text-on-surface shadow-m3-3;
+    @apply max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain;
+    animation: m3-dialog-in 300ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+  }
+
+  /* Bottom sheet on phones, centered dialog from `sm` up. */
+  .m3-sheet {
+    @apply relative;
+  }
+
+  @media (max-width: 639.98px) {
+    .m3-sheet {
+      @apply max-h-[92dvh] rounded-b-none pb-[max(1.5rem,env(safe-area-inset-bottom))];
+      animation: m3-sheet-in 380ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+    }
+
+    /* Drag handle */
+    .m3-sheet::before {
+      content: '';
+      @apply pointer-events-none absolute left-1/2 top-2 z-20 h-1 w-8 -translate-x-1/2 rounded-full bg-on-surface-variant/40;
+    }
+  }
+
+  /* Enter animations use `backwards` fill on purpose: a held (forwards) transform animation would make
+     the dialog a containing block for position:fixed descendants such as dropdown panels. */
+  /* Wide editor dialog: full-screen on phones (Flutter fullscreenDialog), large centered dialog from `sm` up. */
+  .m3-dialog-full {
+    @apply flex flex-col overflow-hidden p-0 sm:max-h-[calc(100dvh-3rem)];
+  }
+
+  @media (max-width: 639.98px) {
+    .m3-dialog-full {
+      @apply h-[100dvh] max-h-[100dvh] rounded-none;
+      animation: m3-sheet-in 380ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+    }
+  }
+
+  .m3-dialog-bar {
+    @apply flex shrink-0 items-center gap-2 border-b border-outline-variant px-2 py-2 sm:px-4 sm:py-3;
+  }
+
+  .m3-dialog-actions {
+    @apply flex shrink-0 items-center justify-end gap-2 border-t border-outline-variant px-4 py-3 sm:px-6;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* Extended floating action button */
+  .m3-fab {
+    @apply inline-flex h-14 items-center gap-2 rounded-m3-lg bg-primary-container px-4 pr-5 text-label-lg text-on-primary-container shadow-m3-3;
+    @apply transition-all duration-200 ease-m3 hover:brightness-95 active:scale-95 dark:hover:brightness-110;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary;
+    animation: m3-fab-in 320ms 120ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+  }
+
+  /* Leave transitions (used with Angular `animate.leave`). */
+  .m3-leave {
+    animation: m3-fade-out 160ms cubic-bezier(0.3, 0, 1, 1) both;
+  }
+
+  .m3-leave > .m3-dialog,
+  .m3-leave > .ms-modal-panel {
+    animation: m3-dialog-out 160ms cubic-bezier(0.3, 0, 1, 1) both;
+  }
+
+  @media (max-width: 639.98px) {
+    .m3-leave > .m3-dialog-full,
+    .m3-leave > .m3-sheet {
+      animation: m3-sheet-out 200ms cubic-bezier(0.3, 0, 1, 1) both;
+    }
+  }
+
+  .m3-menu-leave {
+    animation: m3-menu-out 120ms cubic-bezier(0.3, 0, 1, 1) both;
+  }
+
+  /* Content that appears in place: expanded rows, inline panels, banners. */
+  .m3-reveal {
+    animation: m3-reveal-in 260ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+  }
+
+  /* Page sections rise in with a short stagger. */
+  .m3-stagger > * {
+    animation: m3-reveal-in 420ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+  }
+
+  .m3-stagger > *:nth-child(2) { animation-delay: 40ms; }
+  .m3-stagger > *:nth-child(3) { animation-delay: 80ms; }
+  .m3-stagger > *:nth-child(4) { animation-delay: 120ms; }
+  .m3-stagger > *:nth-child(5) { animation-delay: 160ms; }
+  .m3-stagger > *:nth-child(n + 6) { animation-delay: 200ms; }
+
+  /* Interactive card: state layer plus a small lift. */
+  .m3-card-action {
+    @apply cursor-pointer transition-all duration-200 ease-m3;
+    @apply hover:shadow-m3-1 active:scale-[0.99];
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary;
+  }
+
+  /* Page scaffold */
+  .m3-page {
+    @apply mx-auto w-full max-w-6xl px-4 pb-8 pt-5 sm:px-6 lg:px-8;
+  }
+
+  .m3-page-title {
+    @apply text-headline-sm text-on-surface;
+  }
+
+  .m3-page-subtitle {
+    @apply mt-1 text-body-md text-on-surface-variant;
+  }
+
+  /* ── Menus ───────────────────────────────────────────────────────────── */
+  .m3-menu {
+    @apply rounded-m3-md bg-surface-container py-2 text-on-surface shadow-m3-2;
+    transform-origin: top right;
+    animation: m3-menu-in 200ms cubic-bezier(0.05, 0.7, 0.1, 1) backwards;
+  }
+
+  .m3-menu-item {
+    @apply flex w-full items-center gap-3 px-4 py-2.5 text-left text-body-md text-on-surface transition-colors duration-150 hover:bg-on-surface/10;
+  }
+
+  /* ── Data tables ─────────────────────────────────────────────────────── */
+  .m3-table {
+    @apply w-full text-left text-body-md text-on-surface;
+  }
+
+  .m3-table thead th {
+    @apply border-b border-outline-variant px-4 py-3 text-label-md text-on-surface-variant;
+  }
+
+  .m3-table tbody td {
+    @apply border-b border-outline-variant/60 px-4 py-3;
+  }
+
+  .m3-table tbody tr {
+    @apply transition-colors duration-150 hover:bg-on-surface/5;
+  }
+
+  .m3-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* ── Navigation rail and bar ─────────────────────────────────────────── */
+  .nav-dest {
+    @apply flex flex-col items-center gap-1 text-label-md text-on-surface-variant outline-none;
+  }
+
+  .nav-indicator {
+    @apply relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ease-m3;
+  }
+
+  /* Active pill grows from the center, like Flutter's NavigationBar indicator. */
+  .nav-indicator::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-secondary-container opacity-0;
+    transform: scaleX(0.4);
+    transition: transform 320ms cubic-bezier(0.05, 0.7, 0.1, 1), opacity 160ms linear;
+  }
+
+  .nav-indicator > * {
+    @apply relative;
+  }
+
+  .nav-indicator .mi {
+    font-size: 1.5rem;
+  }
+
+  .nav-dest:hover .nav-indicator,
+  .nav-dest:focus-visible .nav-indicator {
+    @apply bg-on-surface/10;
+  }
+
+  .nav-dest.nav-active {
+    @apply font-bold text-on-surface;
+  }
+
+  .nav-dest.nav-active .nav-indicator {
+    @apply text-on-secondary-container;
+  }
+
+  .nav-dest.nav-active .nav-indicator::before {
+    @apply opacity-100;
+    transform: scaleX(1);
+  }
+
+  .nav-dest:active .nav-indicator {
+    transform: scale(0.94);
+  }
+
+  .nav-dest.nav-active .mi {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Segmented control (SegmentedButton) */
+  .m3-segment {
+    @apply inline-flex h-10 items-center rounded-full border border-outline text-label-lg text-on-surface;
   }
 }
 
-@keyframes ms-backdrop-in {
+@keyframes m3-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes ms-panel-in {
-  from { opacity: 0; transform: translateY(8px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes m3-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes m3-dialog-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes m3-dialog-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes m3-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes m3-sheet-out {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+
+@keyframes m3-menu-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes m3-menu-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes m3-fab-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes m3-reveal-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media (max-width: 768px) {

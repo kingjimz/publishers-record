@@ -1,45 +1,30 @@
 import { animate, query, style, transition, trigger } from '@angular/animations';
 
 /**
- * Route outlet transitions inside `LayoutComponent`.
- * Dashboard ↔ Search uses a horizontal slide; other navigations use a soft fade-up.
+ * Route outlet transitions inside `LayoutComponent`, following Material 3 motion.
+ * Dashboard ↔ Search uses a shared-axis horizontal slide; other navigations use fade-through.
  */
+const EMPHASIZED_DECELERATE = 'cubic-bezier(0.05, 0.7, 0.1, 1)';
+
 export const layoutRouteAnimations = trigger('layoutRouteAnimations', [
-  transition('void => *', [enterFadeUp()]),
-  transition('DashboardPage => SearchPage', [enterFromRight()]),
-  transition('SearchPage => DashboardPage', [enterFromLeft()]),
-  transition('* => *', [enterFadeUp()]),
+  transition('void => *', [enterFadeThrough()]),
+  transition('DashboardPage => SearchPage', [enterSharedAxis('1.875rem')]),
+  transition('SearchPage => DashboardPage', [enterSharedAxis('-1.875rem')]),
+  transition('* => *', [enterFadeThrough()]),
 ]);
 
-/** New page eases in from the right (forward navigation feel). */
-function enterFromRight() {
+/** Shared axis (X): the new page slides 30px along the navigation direction while fading in. */
+function enterSharedAxis(offset: string) {
   return query(':enter', [
-    style({ opacity: 0, transform: 'translateX(2rem)' }),
-    animate(
-      '420ms cubic-bezier(0.22, 1, 0.36, 1)',
-      style({ opacity: 1, transform: 'none' })
-    ),
+    style({ opacity: 0, transform: `translateX(${offset})` }),
+    animate(`300ms ${EMPHASIZED_DECELERATE}`, style({ opacity: 1, transform: 'none' })),
   ], { optional: true });
 }
 
-/** New page eases in from the left (back navigation feel). */
-function enterFromLeft() {
+/** Fade-through: the new page fades in while scaling up from 96%. */
+function enterFadeThrough() {
   return query(':enter', [
-    style({ opacity: 0, transform: 'translateX(-2rem)' }),
-    animate(
-      '420ms cubic-bezier(0.22, 1, 0.36, 1)',
-      style({ opacity: 1, transform: 'none' })
-    ),
-  ], { optional: true });
-}
-
-/** Default: gentle fade + slight rise. */
-function enterFadeUp() {
-  return query(':enter', [
-    style({ opacity: 0, transform: 'translateY(0.75rem)' }),
-    animate(
-      '340ms cubic-bezier(0.22, 1, 0.36, 1)',
-      style({ opacity: 1, transform: 'none' })
-    ),
+    style({ opacity: 0, transform: 'scale(0.96)', transformOrigin: '50% 0' }),
+    animate(`280ms 40ms ${EMPHASIZED_DECELERATE}`, style({ opacity: 1, transform: 'none' })),
   ], { optional: true });
 }

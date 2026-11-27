@@ -83,16 +83,14 @@ export class DashboardComponent {
       const cx = (left + right) / 2;
       const cy = (top + bottom) / 2;
       ctx.save();
-      ctx.font = '22px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('👥', cx, cy - 22);
-      ctx.font = 'bold 30px Poppins, sans-serif';
-      ctx.fillStyle = isDark ? '#f1f5f9' : '#374151';
-      ctx.fillText(String(this.totalPublishers), cx, cy + 6);
-      ctx.font = '12px Poppins, sans-serif';
-      ctx.fillStyle = isDark ? '#94a3b8' : '#9ca3af';
-      ctx.fillText('Active', cx, cy + 28);
+      ctx.font = '500 34px Roboto, sans-serif';
+      ctx.fillStyle = isDark ? '#e4e3ee' : '#1b1b27';
+      ctx.fillText(String(this.totalPublishers), cx, cy - 6);
+      ctx.font = '500 12px Roboto, sans-serif';
+      ctx.fillStyle = isDark ? '#c7c6d6' : '#46465a';
+      ctx.fillText('Active', cx, cy + 20);
       ctx.restore();
     },
   };
@@ -157,11 +155,11 @@ export class DashboardComponent {
         },
         padding: 12,
         boxPadding: 6,
-        titleFont: { size: 13, weight: 'bold', family: 'Poppins' },
-        bodyFont: { size: 12, family: 'Poppins' },
-        backgroundColor: '#1f2937',
-        titleColor: '#f9fafb',
-        bodyColor: '#d1d5db',
+        titleFont: { size: 13, weight: 'bold', family: 'Roboto' },
+        bodyFont: { size: 12, family: 'Roboto' },
+        backgroundColor: '#30303c',
+        titleColor: '#f2f0fa',
+        bodyColor: '#c9c9d8',
         cornerRadius: 8,
       },
       datalabels: {
@@ -173,8 +171,8 @@ export class DashboardComponent {
           const label = ctx.chart.data.labels?.[ctx.dataIndex] ?? '';
           return `${label}: ${value}`;
         },
-        color: () => document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#374151',
-        font: { size: 11, family: 'Poppins', weight: 'bold' },
+        color: () => document.documentElement.classList.contains('dark') ? '#c7c6d6' : '#46465a',
+        font: { size: 11, family: 'Roboto', weight: 'bold' },
         textAlign: 'center',
       },
     } as ChartOptions<'doughnut'>['plugins'],
@@ -262,9 +260,11 @@ export class DashboardComponent {
       labels: ['Elders', 'Ministerial Servants', 'Regular Pioneers', 'Auxiliary Pioneers', 'Unbaptized Publishers', 'Other Active'],
       datasets: [{
         data: [elders, ms, rp, ap, ubp, other],
-        backgroundColor: ['#6366f1', '#818cf8', '#a5b4fc', '#c7d7fe', '#e0e9ff', '#e5e7eb'],
+        backgroundColor: document.documentElement.classList.contains('dark')
+          ? ['#c5c3ff', '#a6a5fb', '#8587f3', '#6467e8', '#4f46e5', '#6f6f85']
+          : ['#4f46e5', '#6467e8', '#8587f3', '#a6a5fb', '#c5c3ff', '#c9c9d8'],
         borderWidth: 2,
-        borderColor: document.documentElement.classList.contains('dark') ? '#1e293b' : '#fff',
+        borderColor: document.documentElement.classList.contains('dark') ? '#0d0d13' : '#fff',
         hoverOffset: 6,
       }],
     };
